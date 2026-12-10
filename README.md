@@ -59,7 +59,8 @@ those two sets, multiplication is existentially definable (`FlatLang.mulDef_of_p
 solvability of systems is undecidable (`FlatLang.undecidable_of_mulDef`). Hence no algorithm decides
 systems in ⟨ℕ; +, primes, squares⟩ (`FlatLang.primeSq_undecidable`), in ⟨ℤ; +, primes, squares⟩
 (`FlatLang.primeSqInt_undecidable`), or in ⟨ℕ; +, τ⟩ with τ the number of divisors
-(`FlatLang.tau_undecidable`). With the squares alone, the corresponding statement is Büchi's problem.
+(`FlatLang.tau_undecidable`). With the squares alone, undecidability would follow from a positive
+answer to Büchi's problem.
 
 The full argument fits on one page: [docs/proof.md](docs/proof.md).
 The article, with full proofs and references: [paper/plus-sigma.pdf](paper/plus-sigma.pdf) (LaTeX source
@@ -155,6 +156,10 @@ every push.
   is decidable is not settled here (no literature search on this question yet). Systems of depth 1
   are undecidable (`flat_undecidable`).
 * The theorem says nothing about any particular equation, such as the odd perfect number question.
+* Theorem C (`PlusSigmaH10/FlatLanguages.lean`) is formalized for finite systems of atomic formulas
+  in languages with unary or binary relations; the step to the full existential theory (formulas
+  with nested terms) is the usual flattening and is not formalized for these structures. Over ℤ,
+  undecidability is proved; existential definability of multiplication is claimed only over ℕ.
 
 ## Open questions
 
@@ -168,7 +173,7 @@ every push.
   be a new Fermat prime).
 * **Büchi's problem, logical half.** Büchi's problem asks whether long sequences of squares with
   constant second difference 2 must be consecutive; a positive answer would make equations in + and the
-  squares undecidable, and would also imply the theorem here. By the anchoring lemma, it would be
+  squares undecidable. By the anchoring lemma, it would be
   enough to certify existentially, from + and the squares alone, a lower bound X ≥ r² for unboundedly
   many r.
 * **Finiteness.** Is "the system has only finitely many solutions" Σ₂-complete for +σ systems? (For

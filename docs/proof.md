@@ -74,7 +74,7 @@ computable reduction from flat systems). The same argument works over the positi
 (for an atomic equation σ(x) = y the gadget contains σ(2σ(x) + 2c + 2)).
 
 **Other structures** (`FlatLang.mulDef_of_primes_oddSq`, `FlatLang.undecidable_of_mulDef`). Steps 3–6
-use σ only through Steps 1 and 2, so any language with +, numerals and finitely many relations that
+use σ only through Steps 1 and 2, so any language with +, numerals and finitely many unary or binary relations that
 defines the primes and the odd squares defines multiplication. This gives undecidability for
 ⟨ℕ; +, primes, squares⟩ (`FlatLang.primeSq_undecidable`), for ⟨ℕ; +, τ⟩, since τ(n) = 2 exactly for
 primes and τ(n) is odd exactly for squares (`FlatLang.tau_undecidable`), and for ⟨ℤ; +, primes,
