@@ -18,9 +18,9 @@ theorem PSH10.flat_undecidable : ¬ ComputablePred FlatSolvable
 where s and t are terms built from variables, numerals, + and σ, has a solution in natural numbers
 (with σ(0) = 0). This is the form in which Hilbert posed his tenth problem: one equation, not a
 system. Equations are data: pairs of terms, coded by an explicit Gödel numbering
-(`PSH10.Tm.encodeNat`). The same holds over the positive integers with positive numerals
-(`single_pos_undecidable`), and already for equations in which σ is nested at most twice
-(`single_depth_two_undecidable`).
+(`PSH10.Tm.encodeNat`). The same holds over the positive integers with positive numerals, where the
+numeral `num c` denotes c + 1 (`single_pos_undecidable`), and already for equations in which σ is nested at most twice
+(`single_depth_two_undecidable`, `single_pos_depth_two_undecidable`).
 
 **Systems of atomic equations** (`flat_undecidable`). No algorithm decides whether a finite system of
 equations of the forms x + y = z, x = c and σ(x) = y has a solution in natural numbers, or in
@@ -132,16 +132,17 @@ every push.
 * `plusSigma_re` and `single_re` are one direction only.
 * The systems and equations are obtained through existential statements; none is printed.
 * The single equations produced apply σ to terms that themselves contain σ (nesting depth 2,
-  `PSH10.depth_collapse_le`). Nothing is claimed about equations in which σ is applied only to
-  σ-free terms (depth 1); that class contains the odd perfect number equation, and whether it is
-  decidable is open.
+  `PSH10.depth_collapse_le`). Nothing is claimed about *single* equations in which σ is applied
+  only to σ-free terms (depth 1); that class contains the odd perfect number equation, and whether it
+  is decidable is not settled here (no literature search on this question yet). Systems of depth 1
+  are undecidable (`flat_undecidable`).
 * The theorem says nothing about any particular equation, such as the odd perfect number question.
 
 ## Open questions
 
-* **Single equations of depth 1.** Is solvability undecidable for single equations in which σ is
-  applied only to σ-free terms, that is, equations a₁σ(L₁) + ⋯ + aₖσ(Lₖ) = L₀ with integer
-  coefficients and linear forms Lᵢ? (With nesting depth 2 it is undecidable:
+* **Single equations of depth 1** (not settled here). Is solvability undecidable for single equations
+  in which σ is applied only to σ-free terms, that is, equations a₁σ(L₁) + ⋯ + aₖσ(Lₖ) = L₀ with
+  integer coefficients aᵢ and affine forms Lᵢ with non-negative coefficients? (With nesting depth 2 it is undecidable:
   `single_depth_two_undecidable`.)
   The odd perfect number equation σ(2y + 1) = 4y + 2 is of this kind, and so is
   σ(2Q) + σ(Q + 1) = 2σ(Q) + Q + 3, whose solutions are exactly the powers of 2 with Q + 1 prime
@@ -159,7 +160,7 @@ every push.
 
 The theorem was first proved on 8 December 2026 through the Green–Tao theorem on linear equations in
 primes, with Green–Tao as a stated hypothesis in Lean. On 9 December the anchoring lemma made the proof
-elementary and removed the hypothesis. Independent reviews by fresh AI agents checked the proofs, the
-Lean statements and the decision-problem formalization; none found a serious error. The
-single-equation theorem was proved on 10 December 2026; it has been checked by the Lean kernel and
-not yet by an independent reviewer. The development was done with Claude (Anthropic).
+elementary and removed the hypothesis. The single-equation theorem was proved on 10 December 2026.
+Independent reviews by fresh AI agents checked the proofs, the Lean statements, the decision-problem
+formalization and the single-equation module (the last on 10 December 2026); none found a serious
+error. The development was done with Claude (Anthropic).

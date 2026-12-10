@@ -20,6 +20,7 @@ import PlusSigmaH10
 #print axioms PSH10.single_undecidable
 #print axioms PSH10.single_pos_undecidable
 #print axioms PSH10.single_depth_two_undecidable
+#print axioms PSH10.single_pos_depth_two_undecidable
 #print axioms PSH10.single_of_system
 #print axioms PSH10.flat_reduces_to_single
 #print axioms PSH10.flat_pos_reduces_to_single_pos

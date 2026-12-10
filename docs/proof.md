@@ -80,4 +80,4 @@ numbers, the factorizations of 2q for a prime q, and the infinitude of primes. N
 number question (∃n odd with σ(n) = 2n) is one +σ equation; the theorem neither settles it nor shows it
 undecidable or independent of ZFC. Step 8 produces equations of nesting depth 2; whether single
 equations with σ applied only to σ-free terms (the shape of the odd perfect number equation) are
-undecidable is open.
+undecidable is not settled here.

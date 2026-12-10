@@ -826,8 +826,9 @@ theorem eqSolvable_iff (e : Eqn ℕ) : EqSolvable e ↔ e.Solvable := Iff.rfl
 
 /-! Sanity checks on the meaning of the statements. -/
 
-/-- The shape `¬ ComputablePred …` is not vacuous: a trivial property of equations is computable,
-and so is reading off the left side of an equation. -/
+/-- A trivial property of equations is computable, and so is reading off the left side of an
+equation. (The first holds for any coding; that `Tm.encodeNat` is a natural coding, under which
+evaluation of closed equations is computable, was checked in the review of 10 December 2026.) -/
 example : ComputablePred fun _ : Eqn ℕ => True :=
   ⟨inferInstance, by simpa using Computable.const true⟩
 
