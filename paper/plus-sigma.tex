@@ -42,7 +42,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $\sigma(n)$ denote the sum of the positive divisors of $n$. We show that there is no algorithm which decides whether a single equation $s=t$, where $s$ and $t$ are terms built from variables, natural-number constants, addition and $\sigma$, has a solution in the natural numbers; the same holds over the positive integers. Equivalently, the existential theory of $\langle \N; +, \sigma, 0, 1\rangle$ is undecidable, and multiplication is existentially definable in this structure. The proof is elementary: beyond the theorem of Davis, Putnam, Robinson and Matiyasevich it uses only the multiplicativity of $\sigma$, unique factorization and the infinitude of the primes. Its main ingredient is an \emph{anchoring lemma}, which recovers the squaring function on all of $\N$ from the squares of the primes together with the set of odd squares. A second ingredient, the one-sided test $\sigma(2N)\ge 2\sigma(N)+1$ with equality exactly at the powers of $2$, combines any finite system of such equations into a single equation in which $\sigma$ is nested at most twice. The argument also shows that the existential theories of $\langle\N;+,\mathrm{P},\mathrm{Sq}\rangle$ and $\langle\N;+,\tau\rangle$ are undecidable, and of $\langle\Z;+,\mathrm{P},\mathrm{Sq}\rangle$, where $\mathrm{P}$ is the set of primes, $\mathrm{Sq}$ the set of squares and $\tau$ the number-of-divisors function. All results, together with the DPRM theorem on which they rest, have been formalized in the Lean~4 proof assistant.
+Let $\sigma(n)$ denote the sum of the positive divisors of $n$. We show that there is no algorithm which decides whether a single equation $s=t$, where $s$ and $t$ are terms built from variables, natural-number constants, addition and $\sigma$, has a solution in the natural numbers; the same holds over the positive integers. Equivalently, the existential theory of $\langle \N; +, \sigma, 0, 1\rangle$ is undecidable, and multiplication is existentially definable in this structure. The proof is elementary: beyond the theorem of Davis, Putnam, Robinson and Matiyasevich it uses only the multiplicativity of $\sigma$, unique factorization and the infinitude of the primes (and, for the integers, Lagrange's four-square theorem). Its main ingredient is an \emph{anchoring lemma}, which recovers the squaring function on all of $\N$ from the squares of the primes together with the set of odd squares. A second ingredient, the one-sided test $\sigma(2N)\ge 2\sigma(N)+1$ with equality exactly at the powers of $2$, combines any finite system of such equations into a single equation in which $\sigma$ is nested at most twice. The argument also shows that the existential theories of $\langle\N;+,\mathrm{P},\mathrm{Sq}\rangle$, $\langle\N;+,\tau\rangle$ and $\langle\Z;+,\mathrm{P},\mathrm{Sq}\rangle$ are undecidable, where $\mathrm{P}$ is the set of primes, $\mathrm{Sq}$ the set of squares and $\tau$ the number-of-divisors function. The main theorems, together with the DPRM theorem on which they rest, have been formalized in the Lean~4 proof assistant.
 \end{abstract}
 
 \maketitle
@@ -51,7 +51,7 @@ Let $\sigma(n)$ denote the sum of the positive divisors of $n$. We show that the
 
 Hilbert's tenth problem asked for an algorithm deciding whether a polynomial equation with integer coefficients has an integer solution. By the work of Davis, Putnam, Robinson and Matiyasevich \cite{DPR61,Mat70,Davis73} no such algorithm exists: every computably enumerable subset of $\N$ is Diophantine. In logical terms, the existential theory of $\langle\N;+,\times,0,1\rangle$ is undecidable. Presburger \cite{Pres29} showed that the full first-order theory of $\langle\N;+\rangle$ is decidable, and much work since has asked which expansions of Presburger arithmetic by a ``weak'' form of multiplication remain decidable; see the survey of B\`es \cite{Bes02}.
 
-For the existential fragment, the best-known question of this kind is B\"uchi's problem \cite{Lip90,PPV10}: a positive answer would make multiplication existentially definable in $\langle\Z;+,\mathrm{Sq},0,1\rangle$, where $\mathrm{Sq}$ is the set of squares, and so make the existential theory of that structure undecidable. Vojta \cite{Voj00} showed that the Bombieri--Lang conjecture implies a positive answer. For arithmetic functions, Karimov, Nieuwveld and Ouaknine \cite{KNO26} recently proved that the full first-order theory of $\langle\N;0,1,<,\sigma\rangle$ is undecidable, and remarked that the definability of multiplication, or even of addition, in that structure is unknown. In the other direction, the existential theory of Presburger arithmetic expanded with two independent sets of powers is decidable \cite{KLNOW25}.
+For the existential fragment, the best-known question of this kind is B\"uchi's problem \cite{Lip90,PPV10}: a positive answer would make multiplication existentially definable in $\langle\Z;+,\mathrm{Sq},0,1\rangle$, where $\mathrm{Sq}$ is the set of squares, and so make the existential theory of that structure undecidable. Vojta \cite{Voj00} showed that the Bombieri--Lang conjecture implies a positive answer. For arithmetic functions, Karimov, Nieuwveld and Ouaknine \cite{KNO26} recently proved that the full first-order theory of $\langle\N;0,1,<,\sigma\rangle$ is undecidable. In the other direction, the existential theory of Presburger arithmetic expanded with the sets of powers of two integers $\alpha,\beta>1$ is decidable \cite{KLNOW25}.
 
 Throughout, $\sigma(n)=\sum_{d\mid n}d$ for $n\ge 1$ and $\sigma(0)=0$. A \emph{$(+,\sigma)$-term} is built from variables and natural-number constants by $+$ and $\sigma$, with arbitrary nesting; a $(+,\sigma)$-equation is an equation $s=t$ between two such terms.
 
@@ -68,14 +68,14 @@ Every finite system of $(+,\sigma)$-equations can be transformed effectively int
 The proof of Theorem~A uses $\sigma$ in two ways only: $\sigma(n)=n+1$ exactly when $n$ is prime, and, for odd $n$, $\sigma(n)$ is odd exactly when $n$ is a square. The same argument therefore applies to the primes and squares directly, and to the number-of-divisors function~$\tau$.
 
 \begin{mainC}
-The existential theories of the structures $\langle\N;+,\Prime,\mathrm{Sq},0,1\rangle$, $\langle\N;+,\tau,0,1\rangle$ and $\langle\Z;+,\Prime,\mathrm{Sq},0,1\rangle$ are undecidable, and multiplication is existentially definable in the first two. More generally, in any expansion of $\langle\N;+,0,1\rangle$ by finitely many relations in which the primes and the odd squares are existentially definable, multiplication is existentially definable.
+The existential theories of the structures $\langle\N;+,\Prime,\mathrm{Sq},0,1\rangle$, $\langle\N;+,\tau,0,1\rangle$ and $\langle\Z;+,\Prime,\mathrm{Sq},0,1\rangle$ are undecidable, and multiplication is existentially definable in the first two. More generally, in any expansion of $\langle\N;+,0,1\rangle$ by finitely many unary or binary relations in which the primes and the odd squares are existentially definable, multiplication is existentially definable.
 \end{mainC}
 
-Without the primes, the corresponding statement for $\langle\Z;+,\mathrm{Sq},0,1\rangle$ is B\"uchi's problem. Xiao \cite{Xiao24} has announced a proof; our results do not depend on it. For the full first-order theory of $\langle\N;+,\Prime\rangle$, undecidability was proved by Nieuwveld \cite{Nie26}, earlier results being conditional on Dickson's conjecture \cite{BJW93}. To our knowledge, Theorems A, B and C have not appeared in the literature.
+Without the primes, undecidability of the existential theory of $\langle\Z;+,\mathrm{Sq},0,1\rangle$ would follow from a positive answer to B\"uchi's problem. Xiao \cite{Xiao24} has announced a proof of B\"uchi's problem, and Bacik et al.\ \cite{Bac26} derive from it undecidability results for bounded-variable fragments with the square predicate; our results do not depend on either. For the full first-order theory of $\langle\N;+,\Prime\rangle$, undecidability was proved by Nieuwveld \cite{Nie26}, earlier results being conditional on Dickson's conjecture \cite{BJW93}. To our knowledge (literature search of December 2026), Theorems A, B and C have not appeared in the literature.
 
-\subsection*{Method} The squares of primes are existentially definable from $+$ and $\sigma$ by a short argument (Section~\ref{sec:window}). The key step is to pass from squaring on the primes to squaring on all of $\N$. This is done by the \emph{anchoring lemma} (Lemma~\ref{lem:anchor}): an odd square $X$ which is known to satisfy $X\ge r^2$, and whose square root is known to lie in $[r, 2r+2]$, is determined exactly by the single extra condition that $X+4x+4$ is an odd square. Taking a prime $r>4h$, one anchors $(r+2h)^2$ and $(r+4h)^2$ and recovers $h^2$ from the identity $8h^2=r^2+(r+4h)^2-2(r+2h)^2$. For Theorem~B, the identity $\sigma(2N)=2\sigma(N)+\sigma(m)$, with $m$ the odd part of $N$, yields an equation which holds identically as an inequality and becomes an equality exactly at the powers of $2$; since equality of two numbers reduces to three such conditions, all equations of a system can be added into one.
+\subsection*{Method} The squares of primes are existentially definable from $+$ and $\sigma$ by a short argument (Section~\ref{sec:window}). The key step is to pass from squaring on the primes to squaring on all of $\N$. This is done by the \emph{anchoring lemma} (Lemma~\ref{lem:anchor}): an odd square $X$ which is known to satisfy $X\ge r^2$, is determined exactly as $X=x^2$ by the single extra condition that $X+4x+4$ is an odd square, provided $x\le 2r+2$. Taking a prime $r>4h$, one anchors $(r+2h)^2$ and $(r+4h)^2$ and recovers $h^2$ from the identity $8h^2=r^2+(r+4h)^2-2(r+2h)^2$. For Theorem~B, the identity $\sigma(2N)=2\sigma(N)+\sigma(m)$, with $m$ the odd part of $N$, yields an equation which holds identically as an inequality and becomes an equality exactly at the powers of $2$; since equality of two numbers reduces to three such conditions, all equations of a system can be added into one.
 
-\subsection*{Formalization} Theorems A, B and C, and the DPRM theorem in the form used here, have been formalized in Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib20}; see Section~\ref{sec:lean}.
+\subsection*{Formalization} Theorems A, B and C (for finite systems of atomic formulas), and the DPRM theorem in the form used here, have been formalized in Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib20}; see Section~\ref{sec:lean}.
 
 \subsection*{Organization} Section~\ref{sec:prelim} fixes notation. Sections \ref{sec:primes}--\ref{sec:mult} define primes, odd squares, squares of primes, squaring and multiplication. Section~\ref{sec:thmA} proves Theorems A and C, and Section~\ref{sec:single} proves Theorem~B. Section~\ref{sec:lean} describes the formalization and Section~\ref{sec:open} lists open problems.
 
@@ -178,11 +178,11 @@ By Theorem~\ref{thm:mul} and the remark after Theorem~\ref{thm:dprm}, every comp
 
 \emph{Positive integers.} In the formulas above, $\sigma$ is applied only to terms that take values $\ge1$ under every assignment: primality may be written as $n=m+1\wedge\sigma(m+1)=m+2$, and the odd-square condition as $n=2j+1\wedge\sigma(2j+1)=2k+1$. After naming subterms, the system consists of linear equations and equations $\sigma(v)=w$ in which $v$ is a variable that takes only positive values on solutions. Keep each such $v$, and substitute $x=x'-1$ for every other variable $x$; each equation then becomes, after collecting constants on one side, an equation in the new variables in which all constants are positive. The resulting system has a solution in $\Pos$ if and only if the original system has a solution in $\N$, and the transformation is computable.
 
-\emph{Finiteness.} Given a system $E$, add a new variable $w$ that occurs in no equation of $E$. The new system has infinitely many solutions if $E$ is solvable, and none otherwise. So deciding finiteness would decide solvability \cite{Dav72}.
+\emph{Finiteness.} Given a system $E$, add a new variable $w$ that occurs in no equation of $E$. The new system has infinitely many solutions if $E$ is solvable, and none otherwise. So deciding finiteness would decide solvability (cf.\ \cite{Dav72}).
 \end{proof}
 
 \begin{proof}[Proof of Theorem C]
-In $\langle\N;+,\Prime,\mathrm{Sq},0,1\rangle$, the odd squares are defined by $\mathrm{Sq}(n)\wedge\exists j\,(n=2j+1)$, and the proofs of Lemma~\ref{lem:window}, Corollary~\ref{cor:psq}, Lemma~\ref{lem:anchor} and Theorems \ref{thm:sq} and \ref{thm:mul} use $\sigma$ only through Lemmas~\ref{lem:prime} and~\ref{lem:oddsq}. They therefore go through verbatim; the same holds in any expansion of $\langle\N;+,0,1\rangle$ in which the primes and the odd squares are existentially definable. For $\tau$: $\tau(n)=2$ exactly when $n$ is prime, and for odd $n$, $\tau(n)$ is odd exactly when $n$ is a square, so the primes and the odd squares are existentially definable in $\langle\N;+,\tau,0,1\rangle$. Over $\Z$, take a system over $\N$ in the language $+,\Prime,\mathrm{Sq}$ and add, for every variable $x$, the conditions $x=a_1+a_2+a_3+a_4$ with each $a_i$ a square. In $\Z$ these conditions force $x\ge0$, and by Lagrange's four-square theorem every $x\ge0$ satisfies them. On non-negative integers, $\Prime$ and $\mathrm{Sq}$ agree with their counterparts on $\N$, so the new system is solvable in $\Z$ exactly when the original one is solvable in $\N$.
+In $\langle\N;+,\Prime,\mathrm{Sq},0,1\rangle$, the odd squares are defined by $\mathrm{Sq}(n)\wedge\exists j\,(n=2j+1)$, and the proofs of Lemma~\ref{lem:window}, Corollary~\ref{cor:psq}, Lemma~\ref{lem:anchor} and Theorems \ref{thm:sq} and \ref{thm:mul} use $\sigma$ only through Lemmas~\ref{lem:prime} and~\ref{lem:oddsq}. They therefore go through verbatim; the same holds in any expansion of $\langle\N;+,0,1\rangle$ in which the primes and the odd squares are existentially definable. For $\tau$ (with $\tau(0)=0$): $\tau(n)=2$ exactly when $n$ is prime, and for odd $n$, $\tau(n)$ is odd exactly when $n$ is a square, so the primes and the odd squares are existentially definable in $\langle\N;+,\tau,0,1\rangle$. Over $\Z$, take a system over $\N$ in the language $+,\Prime,\mathrm{Sq}$ and add, for every variable $x$, the conditions $x=a_1+a_2+a_3+a_4$ with each $a_i$ a square. In $\Z$ these conditions force $x\ge0$, and by Lagrange's four-square theorem every $x\ge0$ satisfies them. Here $\Prime$ is the set of positive primes. On non-negative integers, $\Prime$ and $\mathrm{Sq}$ agree with their counterparts on $\N$, so the new system is solvable in $\Z$ exactly when the original one is solvable in $\N$.
 \end{proof}
 
 \section{Single equations}\label{sec:single}
@@ -225,8 +225,8 @@ Every $A_i,B_i,C_i$ is at least $1$, so by Lemma~\ref{lem:pow2}, $S-T$ is a sum 
 The map $(s_i=t_i)_i\mapsto(S=T)$ of Theorem~\ref{thm:single} is computable and preserves solvability, so Theorem~A gives undecidability over $\N$. Over $\Pos$ the same construction works, since $c_i=2^{a+1}-a-1$ is positive. For the bound on nesting, apply the construction to systems of the three atomic forms $x+y=z$, $x=k$ and $\sigma(x)=y$, which suffice for Theorem~A by naming every subterm. Then each $s_i$ and $t_i$ contains $\sigma$ at most once, applied to a variable, and $S$ and $T$ apply $\sigma$ to terms of depth at most one.
 \end{proof}
 
-\begin{corollary}
-For every computably enumerable set $W\subseteq\N$ there is a single $(+,\sigma)$-equation $e(x_0,\bar y)$ such that $a\in W$ if and only if $e(a,\bar y)$ has a solution in $\bar y$. For every consistent, computably axiomatized theory extending Peano arithmetic there is a single $(+,\sigma)$-equation without solutions whose unsolvability the theory does not prove.
+\begin{corollary}\label{cor:re}
+For every computably enumerable set $W\subseteq\N$ there is a single $(+,\sigma)$-equation $e(x_0,\bar y)$ such that $a\in W$ if and only if $e(a,\bar y)$ has a solution in $\bar y$. For every consistent, computably axiomatized theory extending Peano arithmetic (in which $\sigma$ is expressed by its usual arithmetical definition) there is a single $(+,\sigma)$-equation without solutions whose unsolvability the theory does not prove.
 \end{corollary}
 
 \begin{proof}
@@ -234,7 +234,7 @@ The first statement follows from Theorem~\ref{thm:dprm}, Theorem~\ref{thm:mul} a
 \end{proof}
 
 \begin{example}
-The pairs $(m,n)$ with $\sigma(m)=\sigma(n)=m+n$, the amicable pairs together with the pairs $(n,n)$ with $n$ perfect, are the solutions of two equations. By Theorem~\ref{thm:single} they are exactly the pairs for which one equation in $m,n,c,d$ is solvable. For $(m,n)=(220,284)$ one may take $c=d=7$, since $\sigma(220)=\sigma(284)=504=2^9-8$.
+The pairs $(m,n)$ with $\sigma(m)=\sigma(n)=m+n$, the amicable pairs together with the pairs $(n,n)$ with $n$ perfect and the pair $(0,0)$, are the solutions of two equations. By Theorem~\ref{thm:single} they are exactly the pairs for which one equation in $m,n,c,d$ is solvable. For $(m,n)=(220,284)$ one may take $c=d=7$, since $\sigma(220)=\sigma(284)=504=2^9-8$.
 \end{example}
 
 \section{Formalization}\label{sec:lean}
@@ -257,15 +257,17 @@ Lean name & Content \\
 \lean{PSH10.plusSigma\_re} & Computably enumerable sets are $(+,\sigma)$-definable\\
 \lean{PSH10.single\_of\_system} & Theorem \ref{thm:single}\\
 \lean{PSH10.single\_undecidable}, \lean{single\_pos\_undecidable} & Theorem B, equations given as data\\
-\lean{PSH10.single\_depth\_two\_undecidable} & Theorem B for nesting depth at most two\\
-\lean{FlatLang.mulDef\_of\_primes\_oddSq} & Multiplication from primes and odd squares, in any expansion by finitely many relations\\
+\lean{PSH10.single\_depth\_two\_undecidable}, \lean{single\_pos\_depth\_two\_undecidable} & Theorem B for nesting depth at most two\\
+\lean{PSH10.single\_re} & First part of Corollary \ref{cor:re}\\
+\lean{FlatLang.mulDef\_of\_primes\_oddSq} & Multiplication from primes and odd squares, in any expansion by finitely many unary or binary relations\\
+\lean{FlatLang.primeSq\_mulDef}, \lean{tau\_mulDef} & Multiplication in $\langle\N;+,\Prime,\mathrm{Sq}\rangle$ and $\langle\N;+,\tau\rangle$\\
 \lean{FlatLang.primeSq\_undecidable}, \lean{tau\_undecidable}, \lean{primeSqInt\_undecidable} & Theorem C\\
 \bottomrule
 \end{tabular}
 \caption{Main statements of the formalization.}\label{tab:lean}
 \end{table}
 
-The decision problems are stated as properties of equations given as data. Terms are coded by an explicit bijection with $\N$ (a variable $x$ has code $4x$, a constant $n$ has code $4n+1$, a sum has code $4\langle a,b\rangle+2$ and $\sigma$ of a term has code $4a+3$, where $\langle\cdot,\cdot\rangle$ is Mathlib's pairing function), and undecidability is the statement that the set of codes of solvable equations is not computable in Mathlib's sense. The reductions in the proofs of Theorems A, B and C are formalized as computable many-one reductions.
+The decision problems are stated as properties of systems or equations given as data. For Theorems A and C, a system is a list of atomic formulas coded by Mathlib's standard encodings of sums, products and lists. For Theorem B, terms are coded by an explicit bijection with $\N$ (a variable $x$ has code $4x$, a constant $n$ has code $4n+1$, a sum has code $4\langle a,b\rangle+2$ and $\sigma$ of a term has code $4a+3$, where $\langle\cdot,\cdot\rangle$ is Mathlib's pairing function), and undecidability is the statement that the set of codes of solvable equations is not computable in Mathlib's sense. The reductions in the proofs of Theorems A, B and C are formalized as computable many-one reductions.
 
 The formalization includes a proof of the DPRM theorem in its unary form, built on Carneiro's Lean proof that exponentiation is Diophantine \cite{Car18}. Complete formal proofs of DPRM had earlier been given in Coq \cite{LWF19} and Isabelle \cite{AFP-DPRM}, and, in Lean~4 with Mathlib, by Freer \cite{Freer26}, whose development also covers the many-dimensional form, both directions, and Hilbert's original question over $\Z$.
 
@@ -274,7 +276,7 @@ The formalization includes a proof of the DPRM theorem in its unary form, built 
 \begin{question}\label{q:depth}
 Is solvability decidable for single equations
 \[a_1\sigma(L_1)+\dots+a_k\sigma(L_k)=L_0,\]
-where the $a_i$ are integers and the $L_i$ are linear forms in the variables with coefficients in $\N$, that is, for equations in which $\sigma$ is not nested?
+where the $a_i$ are integers and the $L_i$ are affine forms (linear forms plus a constant) in the variables with coefficients in $\N$, that is, for equations in which $\sigma$ is not nested?
 \end{question}
 
 The equation of an odd perfect number, $\sigma(2j+1)=4j+2$, has this form. Equations of this form can express any finite conjunction of linear equations, primality conditions and power-of-$2$ conditions on linear forms, by Lemmas \ref{lem:prime}, \ref{lem:pow2} and the argument of Theorem~\ref{thm:single}. For instance, for $Q\ge1$,
@@ -282,7 +284,7 @@ The equation of an odd perfect number, $\sigma(2j+1)=4j+2$, has this form. Equat
 holds if and only if $Q$ is a power of $2$ and $Q+1$ is prime. So an effective decision procedure for Question~\ref{q:depth} would decide the existence of a sixth Fermat prime, and of an odd perfect number.
 
 \begin{question}
-Is the existential theory of $\langle\N;+,\varphi,0,1\rangle$ undecidable, where $\varphi$ is Euler's function? The primes are defined by $\varphi(n)=n-1$, but $\varphi(n)$ is even for $n>2$, so parity does not detect squares; by the anchoring lemma, an existential definition of the odd squares would suffice. The construction of Theorem~\ref{thm:single} would apply unchanged, since $\varphi(2n)\le n$ with equality exactly when $n$ is a power of $2$.
+Is the existential theory of $\langle\N;+,\varphi,0,1\rangle$ undecidable, where $\varphi$ is Euler's function? The primes are defined by $\varphi(n)=n-1$, but $\varphi(n)$ is even for $n>2$, so parity does not detect squares; by the anchoring lemma, an existential definition of the odd squares would suffice. The construction of Theorem~\ref{thm:single} would apply unchanged, since $\varphi(2n)\le n$ for $n\ge1$, with equality exactly when $n$ is a power of $2$.
 \end{question}
 
 \begin{question}
@@ -302,6 +304,11 @@ The Lean formalization was developed with the assistance of the AI system Claude
 J.~Bayer, M.~David, B.~Stock, A.~Pal, Yu.~V.~Matiyasevich and D.~Schleicher,
 \emph{Diophantine equations and the DPRM theorem},
 Archive of Formal Proofs (2022), \url{https://isa-afp.org/entries/DPRM_Theorem.html}.
+
+\bibitem{Bac26}
+P.~Bacik, J.~Nieuwveld, J.~Ouaknine, M.~Vahanwala, M.~Venkatesh and E.~R.~Wieser,
+\emph{On variable-bounded non-linear expansions of Presburger arithmetic},
+in: LICS 2026; arXiv:2605.16985 (2026).
 
 \bibitem{BJW93}
 P.~T.~Bateman, C.~G.~Jockusch and A.~R.~Woods,
