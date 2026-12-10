@@ -27,6 +27,15 @@ import PlusSigmaH10
 #print axioms PSH10.single_param_undecidable
 #print axioms PSH10.single_re
 
+-- 4. Primes and squares; the number of divisors
+#print axioms FlatLang.mulDef_of_primes_oddSq
+#print axioms FlatLang.undecidable_of_mulDef
+#print axioms FlatLang.primeSq_mulDef
+#print axioms FlatLang.primeSq_undecidable
+#print axioms FlatLang.tau_mulDef
+#print axioms FlatLang.tau_undecidable
+#print axioms FlatLang.primeSqInt_undecidable
+
 -- The key lemmas
 #print axioms PlusSigma.anchor
 #print axioms PlusSigma.sq_iff
