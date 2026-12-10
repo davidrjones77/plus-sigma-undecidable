@@ -1,0 +1,20 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Check axioms
+        run: |
+          lake env lean CheckAxioms.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms' axioms.txt)" -eq 12
+          if grep 'depends on axioms' axioms.txt | grep -v '\[propext, Classical.choice, Quot.sound\]'; then
+            echo "Unexpected axioms"; exit 1
+          fi
