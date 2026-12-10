@@ -53,6 +53,14 @@ a = b exactly when some c makes a + c + 1, b + c + 1 and their sum powers of 2
 (`PlusSigma.eq_of_GadL_eq_GadR`). Each equation of a system becomes three such tests, and because
 all the test inequalities point the same way, their sum is an equality only when each one is.
 
+**Other structures** (`PlusSigmaH10/FlatLanguages.lean`). The proof uses σ only to recognize primes
+and odd squares. In any language with +, numerals and finitely many binary relations that defines
+those two sets, multiplication is existentially definable (`FlatLang.mulDef_of_primes_oddSq`) and
+solvability of systems is undecidable (`FlatLang.undecidable_of_mulDef`). Hence no algorithm decides
+systems in ⟨ℕ; +, primes, squares⟩ (`FlatLang.primeSq_undecidable`), in ⟨ℤ; +, primes, squares⟩
+(`FlatLang.primeSqInt_undecidable`), or in ⟨ℕ; +, τ⟩ with τ the number of divisors
+(`FlatLang.tau_undecidable`). With the squares alone, the corresponding statement is Büchi's problem.
+
 The full argument fits on one page: [docs/proof.md](docs/proof.md).
 The article, with full proofs and references: [paper/plus-sigma.pdf](paper/plus-sigma.pdf) (LaTeX source
 [paper/plus-sigma.tex](paper/plus-sigma.tex)).
@@ -101,7 +109,7 @@ You need about 8 GB of free disk space (most of it for Mathlib's prebuilt files)
    lake build
    ```
 
-   `lake build` compiles the ten files of this library (a few minutes) and should end with
+   `lake build` compiles the eleven files of this library (a few minutes) and should end with
    `Build completed successfully`.
 4. Check the axioms:
 
@@ -127,6 +135,7 @@ every push.
 | `PlusSigmaH10/Systems.lean` | Terms, equations and systems in + and σ |
 | `PlusSigmaH10/Main.lean` | The parametrized theorems, in strict normal form |
 | `PlusSigmaH10/DecisionProblem.lean` | The decision problem with systems as data; r.e. ⇒ +σ-definable |
+| `PlusSigmaH10/FlatLanguages.lean` | Flat languages; primes and squares; the number of divisors; ℤ |
 | `PlusSigmaH10/SingleEquation.lean` | Powers of two from σ; every system is one equation; single equations are undecidable |
 | `CheckAxioms.lean` | Prints the axioms of the main theorems |
 | `docs/proof.md` | The proof on one page |

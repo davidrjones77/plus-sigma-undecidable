@@ -7,6 +7,7 @@ import PlusSigmaH10.Systems
 import PlusSigmaH10.Main
 import PlusSigmaH10.DecisionProblem
 import PlusSigmaH10.SingleEquation
+import PlusSigmaH10.FlatLanguages
 
 /-!
 # Hilbert's tenth problem in Lean, and for addition with the sum-of-divisors function
@@ -74,4 +75,18 @@ The proof: `σ(2n) = 2σ(n) + σ(m)` with `m` the odd part of `n`, so `2σ(n) + 
 (`PlusSigma.eq_of_GadL_eq_GadR`, `PlusSigma.GadL_eq_GadR_wit`). Each equation of a system becomes three
 such tests; all the test inequalities point the same way, so their sum is an equality only when each
 one is.
+
+## 4. Primes and squares; the number of divisors (`PlusSigmaH10.FlatLanguages`)
+
+The proof uses `σ` only to define the primes and the odd squares. For every *flat language*
+(addition, numerals, finitely many binary relation symbols):
+
+* `FlatLang.mulDef_of_primes_oddSq` — if the language existentially defines the primes and the odd
+  squares, it existentially defines multiplication;
+* `FlatLang.undecidable_of_mulDef` — if it defines multiplication, solvability of finite systems of
+  its atomic formulas (as data) is undecidable.
+
+Applications: `FlatLang.primeSq_undecidable` (`⟨ℕ; +, P, Sq⟩`), `FlatLang.tau_undecidable`
+(`⟨ℕ; +, τ⟩`, with `τ` the number of divisors), `FlatLang.primeSqInt_undecidable` (`⟨ℤ; +, P, Sq⟩`),
+and the definitions of multiplication `FlatLang.primeSq_mulDef`, `FlatLang.tau_mulDef`.
 -/

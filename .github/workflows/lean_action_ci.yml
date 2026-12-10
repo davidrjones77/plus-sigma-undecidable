@@ -14,7 +14,7 @@ jobs:
       - name: Check axioms
         run: |
           lake env lean CheckAxioms.lean | tee axioms.txt
-          test "$(grep -c 'depends on axioms' axioms.txt)" -eq 23
+          test "$(grep -c 'depends on axioms' axioms.txt)" -eq 30
           if grep 'depends on axioms' axioms.txt | grep -v '\[propext, Classical.choice, Quot.sound\]'; then
             echo "Unexpected axioms"; exit 1
           fi

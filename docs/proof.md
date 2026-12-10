@@ -73,6 +73,14 @@ computable reduction from flat systems). The same argument works over the positi
 (`PSH10.single_pos_undecidable`). In the equations produced, σ is applied to terms that contain σ
 (for an atomic equation σ(x) = y the gadget contains σ(2σ(x) + 2c + 2)).
 
+**Other structures** (`FlatLang.mulDef_of_primes_oddSq`, `FlatLang.undecidable_of_mulDef`). Steps 3–6
+use σ only through Steps 1 and 2, so any language with +, numerals and finitely many relations that
+defines the primes and the odd squares defines multiplication. This gives undecidability for
+⟨ℕ; +, primes, squares⟩ (`FlatLang.primeSq_undecidable`), for ⟨ℕ; +, τ⟩, since τ(n) = 2 exactly for
+primes and τ(n) is odd exactly for squares (`FlatLang.tau_undecidable`), and for ⟨ℤ; +, primes,
+squares⟩, where every variable is forced to be a sum of four squares, hence non-negative (Lagrange;
+`FlatLang.primeSqInt_undecidable`).
+
 **What the proof uses.** Beyond DPRM: the divisor characterization of primes, the parity of σ on odd
 numbers, the factorizations of 2q for a prime q, and the infinitude of primes. Nothing analytic.
 
