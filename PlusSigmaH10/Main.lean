@@ -56,7 +56,7 @@ theorem psdef_primeS {γ : Type} {F : (γ → ℕ) → ℕ} (t : Tm γ) (ht : �
     apply psdef_exists_term
     apply psdef_and
     · exact psdef_eq_terms (t.subst (Tm.var ∘ some)) (Tm.add (Tm.var none) (Tm.num 1))
-        (by intro u; simp only [Tm.eval, Tm.eval_lift, ht] <;> rfl) (fun _ => rfl)
+        (by intro u; simp only [Tm.eval_lift, ht]) (fun _ => rfl)
         (Tm.sigOK_lift _ hto) ⟨trivial, trivial⟩
     · exact psdef_eq_terms (Tm.sig (Tm.add (Tm.var none) (Tm.num 1)))
         (Tm.add (Tm.add (Tm.var none) (Tm.num 1)) (Tm.num 1)) (fun _ => rfl) (fun _ => rfl)
@@ -79,13 +79,13 @@ theorem psdef_oddSq {γ : Type} {F : (γ → ℕ) → ℕ} (t : Tm γ) (ht : ∀
     apply psdef_and
     · exact psdef_eq_terms (t.subst (Tm.var ∘ some ∘ some))
         (Tm.add (Tm.nmul 2 (Tm.var (some none))) (Tm.num 1))
-        (by intro u; simp only [Tm.eval, Tm.eval_lift, ht] <;> rfl)
-        (by intro u; simp only [Tm.eval, Tm.eval_nmul] <;> rfl)
+        (by intro u; simp only [Tm.eval_lift, ht]; rfl)
+        (by intro u; simp only [Tm.eval, Tm.eval_nmul]; rfl)
         (Tm.sigOK_lift _ hto) ⟨Tm.sigOK_nmul 2 trivial, trivial⟩
     · exact psdef_eq_terms (Tm.sig (Tm.add (Tm.nmul 2 (Tm.var (some none))) (Tm.num 1)))
         (Tm.add (Tm.nmul 2 (Tm.var none)) (Tm.num 1))
-        (by intro u; simp only [Tm.eval, Tm.eval_nmul] <;> rfl)
-        (by intro u; simp only [Tm.eval, Tm.eval_nmul] <;> rfl)
+        (by intro u; simp only [Tm.eval, Tm.eval_nmul]; rfl)
+        (by intro u; simp only [Tm.eval, Tm.eval_nmul])
         ⟨⟨Tm.sigOK_nmul 2 trivial, trivial⟩, fun w => by simp [Tm.eval]⟩
         ⟨Tm.sigOK_nmul 2 trivial, trivial⟩
   refine PSDef.ext h (fun w => ?_)
@@ -101,12 +101,12 @@ theorem psdef_psq {γ : Type} {F G : (γ → ℕ) → ℕ} (t T : Tm γ) (ht : �
   apply psdef_and (psdef_primeS t ht hto)
   apply psdef_and
   · apply psdef_exists_term
-    exact psdef_eq_terms (t.subst (Tm.var ∘ some)) (Tm.add (Tm.var none) (Tm.num 7)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) (fun _ => rfl) (Tm.sigOK_lift _ hto) ⟨trivial, trivial⟩
+    exact psdef_eq_terms (t.subst (Tm.var ∘ some)) (Tm.add (Tm.var none) (Tm.num 7)) (by intro u; simp only [Tm.eval_lift, ht]) (fun _ => rfl) (Tm.sigOK_lift _ hto) ⟨trivial, trivial⟩
   · apply psdef_exists_term
     apply psdef_and (psdef_oddSq (Tm.var none) (fun _ => rfl) trivial)
-    apply psdef_and (psdef_oddSq (Tm.add (Tm.var none) (Tm.nmul 8 (t.subst (Tm.var ∘ some)))) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) ⟨trivial, (Tm.sigOK_nmul 8 (Tm.sigOK_lift _ hto))⟩)
-    apply psdef_and (psdef_oddSq (Tm.add (Tm.add (Tm.var none) (Tm.nmul 16 (t.subst (Tm.var ∘ some)))) (Tm.num 8)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) ⟨⟨trivial, (Tm.sigOK_nmul 16 (Tm.sigOK_lift _ hto))⟩, trivial⟩)
-    exact psdef_eq_terms (Tm.add (Tm.nmul 4 (T.subst (Tm.var ∘ some))) (Tm.num 1)) (Tm.add (Tm.var none) (Tm.nmul 4 (t.subst (Tm.var ∘ some)))) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) ⟨(Tm.sigOK_nmul 4 (Tm.sigOK_lift _ hTo)), trivial⟩ ⟨trivial, (Tm.sigOK_nmul 4 (Tm.sigOK_lift _ hto))⟩
+    apply psdef_and (psdef_oddSq (Tm.add (Tm.var none) (Tm.nmul 8 (t.subst (Tm.var ∘ some)))) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht]) ⟨trivial, (Tm.sigOK_nmul 8 (Tm.sigOK_lift _ hto))⟩)
+    apply psdef_and (psdef_oddSq (Tm.add (Tm.add (Tm.var none) (Tm.nmul 16 (t.subst (Tm.var ∘ some)))) (Tm.num 8)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht]) ⟨⟨trivial, (Tm.sigOK_nmul 16 (Tm.sigOK_lift _ hto))⟩, trivial⟩)
+    exact psdef_eq_terms (Tm.add (Tm.nmul 4 (T.subst (Tm.var ∘ some))) (Tm.num 1)) (Tm.add (Tm.var none) (Tm.nmul 4 (t.subst (Tm.var ∘ some)))) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, hT]) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht]) ⟨(Tm.sigOK_nmul 4 (Tm.sigOK_lift _ hTo)), trivial⟩ ⟨trivial, (Tm.sigOK_nmul 4 (Tm.sigOK_lift _ hto))⟩
 
 theorem psdef_sq {γ : Type} {F G : (γ → ℕ) → ℕ} (t T : Tm γ) (ht : ∀ w, t.eval w = F w)
     (hT : ∀ w, T.eval w = G w) (hto : t.SigOK) (hTo : T.SigOK) :
@@ -119,18 +119,18 @@ theorem psdef_sq {γ : Type} {F G : (γ → ℕ) → ℕ} (t T : Tm γ) (ht : �
   apply psdef_and (psdef_psq (Tm.var (some (some (some none)))) (Tm.var (some (some none))) (fun _ => rfl) (fun _ => rfl) trivial trivial)
   apply psdef_and
   · apply psdef_exists_term
-    exact psdef_eq_terms (Tm.var (some (some (some (some none))))) (Tm.add (Tm.add (Tm.nmul 4 (t.subst (Tm.var ∘ some ∘ some ∘ some ∘ some ∘ some))) (Tm.var none)) (Tm.num 1)) (fun _ => rfl) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) trivial ⟨⟨(Tm.sigOK_nmul 4 (Tm.sigOK_lift _ hto)), trivial⟩, trivial⟩
+    exact psdef_eq_terms (Tm.var (some (some (some (some none))))) (Tm.add (Tm.add (Tm.nmul 4 (t.subst (Tm.var ∘ some ∘ some ∘ some ∘ some ∘ some))) (Tm.var none)) (Tm.num 1)) (fun _ => rfl) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht]; rfl) trivial ⟨⟨(Tm.sigOK_nmul 4 (Tm.sigOK_lift _ hto)), trivial⟩, trivial⟩
   apply psdef_and (psdef_oddSq (Tm.var (some none)) (fun _ => rfl) trivial)
   apply psdef_and
   · apply psdef_exists_term
     exact psdef_eq_terms (Tm.var (some (some none))) (Tm.add (Tm.var (some (some (some none)))) (Tm.var none)) (fun _ => rfl) (fun _ => rfl) trivial ⟨trivial, trivial⟩
-  apply psdef_and (psdef_oddSq (Tm.add (Tm.add (Tm.add (Tm.var (some none)) (Tm.nmul 4 (Tm.var (some (some (some none)))))) (Tm.nmul 8 (t.subst (Tm.var ∘ some ∘ some ∘ some ∘ some)))) (Tm.num 4)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) ⟨⟨⟨trivial, (Tm.sigOK_nmul 4 trivial)⟩, (Tm.sigOK_nmul 8 (Tm.sigOK_lift _ hto))⟩, trivial⟩)
+  apply psdef_and (psdef_oddSq (Tm.add (Tm.add (Tm.add (Tm.var (some none)) (Tm.nmul 4 (Tm.var (some (some (some none)))))) (Tm.nmul 8 (t.subst (Tm.var ∘ some ∘ some ∘ some ∘ some)))) (Tm.num 4)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht]; rfl) ⟨⟨⟨trivial, (Tm.sigOK_nmul 4 trivial)⟩, (Tm.sigOK_nmul 8 (Tm.sigOK_lift _ hto))⟩, trivial⟩)
   apply psdef_and (psdef_oddSq (Tm.var none) (fun _ => rfl) trivial)
   apply psdef_and
   · apply psdef_exists_term
     exact psdef_eq_terms (Tm.var (some none)) (Tm.add (Tm.var (some (some (some none)))) (Tm.var none)) (fun _ => rfl) (fun _ => rfl) trivial ⟨trivial, trivial⟩
-  apply psdef_and (psdef_oddSq (Tm.add (Tm.add (Tm.add (Tm.var none) (Tm.nmul 4 (Tm.var (some (some (some none)))))) (Tm.nmul 16 (t.subst (Tm.var ∘ some ∘ some ∘ some ∘ some)))) (Tm.num 4)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) ⟨⟨⟨trivial, (Tm.sigOK_nmul 4 trivial)⟩, (Tm.sigOK_nmul 16 (Tm.sigOK_lift _ hto))⟩, trivial⟩)
-  exact psdef_eq_terms (Tm.add (Tm.nmul 8 (T.subst (Tm.var ∘ some ∘ some ∘ some ∘ some))) (Tm.nmul 2 (Tm.var (some none)))) (Tm.add (Tm.var (some (some none))) (Tm.var none)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht, hT] <;> rfl) (fun _ => rfl) ⟨(Tm.sigOK_nmul 8 (Tm.sigOK_lift _ hTo)), (Tm.sigOK_nmul 2 trivial)⟩ ⟨trivial, trivial⟩
+  apply psdef_and (psdef_oddSq (Tm.add (Tm.add (Tm.add (Tm.var none) (Tm.nmul 4 (Tm.var (some (some (some none)))))) (Tm.nmul 16 (t.subst (Tm.var ∘ some ∘ some ∘ some ∘ some)))) (Tm.num 4)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, ht]; rfl) ⟨⟨⟨trivial, (Tm.sigOK_nmul 4 trivial)⟩, (Tm.sigOK_nmul 16 (Tm.sigOK_lift _ hto))⟩, trivial⟩)
+  exact psdef_eq_terms (Tm.add (Tm.nmul 8 (T.subst (Tm.var ∘ some ∘ some ∘ some ∘ some))) (Tm.nmul 2 (Tm.var (some none)))) (Tm.add (Tm.var (some (some none))) (Tm.var none)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, hT]; rfl) (fun _ => rfl) ⟨(Tm.sigOK_nmul 8 (Tm.sigOK_lift _ hTo)), (Tm.sigOK_nmul 2 trivial)⟩ ⟨trivial, trivial⟩
 
 theorem psdef_mul {γ : Type} {F G H : (γ → ℕ) → ℕ} (tx ty tz : Tm γ)
     (hx : ∀ w, tx.eval w = F w) (hy : ∀ w, ty.eval w = G w) (hz : ∀ w, tz.eval w = H w)
@@ -140,15 +140,15 @@ theorem psdef_mul {γ : Type} {F G H : (γ → ℕ) → ℕ} (tx ty tz : Tm γ)
   apply psdef_exists_term
   apply psdef_exists_term
   apply psdef_exists_term
-  apply psdef_and (psdef_sq (Tm.add (tx.subst (Tm.var ∘ some ∘ some ∘ some)) (ty.subst (Tm.var ∘ some ∘ some ∘ some))) (Tm.var (some (some none))) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, hx, hy, hz] <;> rfl) (fun _ => rfl) ⟨(Tm.sigOK_lift _ hxo), (Tm.sigOK_lift _ hyo)⟩ trivial)
-  apply psdef_and (psdef_sq (tx.subst (Tm.var ∘ some ∘ some ∘ some)) (Tm.var (some none)) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, hx, hy, hz] <;> rfl) (fun _ => rfl) (Tm.sigOK_lift _ hxo) trivial)
-  apply psdef_and (psdef_sq (ty.subst (Tm.var ∘ some ∘ some ∘ some)) (Tm.var none) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, hx, hy, hz] <;> rfl) (fun _ => rfl) (Tm.sigOK_lift _ hyo) trivial)
-  exact psdef_eq_terms (Tm.var (some (some none))) (Tm.add (Tm.add (Tm.var (some none)) (Tm.var none)) (Tm.nmul 2 (tz.subst (Tm.var ∘ some ∘ some ∘ some)))) (fun _ => rfl) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, hx, hy, hz] <;> rfl) trivial ⟨⟨trivial, trivial⟩, (Tm.sigOK_nmul 2 (Tm.sigOK_lift _ hzo))⟩
+  apply psdef_and (psdef_sq (Tm.add (tx.subst (Tm.var ∘ some ∘ some ∘ some)) (ty.subst (Tm.var ∘ some ∘ some ∘ some))) (Tm.var (some (some none))) (by intro u; simp only [Tm.eval, Tm.eval_lift, hx, hy]; rfl) (fun _ => rfl) ⟨(Tm.sigOK_lift _ hxo), (Tm.sigOK_lift _ hyo)⟩ trivial)
+  apply psdef_and (psdef_sq (tx.subst (Tm.var ∘ some ∘ some ∘ some)) (Tm.var (some none)) (by intro u; simp only [Tm.eval_lift, hx]; rfl) (fun _ => rfl) (Tm.sigOK_lift _ hxo) trivial)
+  apply psdef_and (psdef_sq (ty.subst (Tm.var ∘ some ∘ some ∘ some)) (Tm.var none) (by intro u; simp only [Tm.eval_lift, hy]; rfl) (fun _ => rfl) (Tm.sigOK_lift _ hyo) trivial)
+  exact psdef_eq_terms (Tm.var (some (some none))) (Tm.add (Tm.add (Tm.var (some none)) (Tm.var none)) (Tm.nmul 2 (tz.subst (Tm.var ∘ some ∘ some ∘ some)))) (fun _ => rfl) (by intro u; simp only [Tm.eval, Tm.eval_nmul, Tm.eval_lift, hz]; rfl) trivial ⟨⟨trivial, trivial⟩, (Tm.sigOK_nmul 2 (Tm.sigOK_lift _ hzo))⟩
 
 /-- **Multiplication is defined by a finite `+σ` system** (no hypothesis). -/
 theorem mulDef : PSDef {v : Fin 3 → ℕ | v 2 = v 0 * v 1} :=
   PSDef.ext (psdef_mul (Tm.var 0) (Tm.var 1) (Tm.var 2) (fun _ => rfl) (fun _ => rfl)
-    (fun _ => rfl) trivial trivial trivial) (fun v => PlusSigma.mul_iff _ _ _)
+    (fun _ => rfl) trivial trivial trivial) (fun _ => PlusSigma.mul_iff _ _ _)
 
 /-- First form of the main theorem: a finite `+σ` system with a parameter variable `x₀` whose
 solvability in `ℕ` is not a computable predicate of the parameter. No hypothesis. -/
