@@ -10,27 +10,50 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 σ(n) is the sum of the divisors of n.
 
 ```lean
+theorem PSH10.single_undecidable : ¬ ComputablePred EqSolvable
 theorem PSH10.flat_undecidable : ¬ ComputablePred FlatSolvable
-theorem PSH10.flat_pos_undecidable : ¬ ComputablePred FlatSolvablePos
 ```
 
-No algorithm decides whether a finite system of equations of the forms x + y = z, x = c and
-σ(x) = y has a solution in natural numbers (with σ(0) = 0), or in positive integers (with positive
-numerals, so no convention for σ(0) is involved). Systems are given as data, as lists of such
-equations, coded by Mathlib's standard `Primcodable` instances.
+**Single equations** (`single_undecidable`). No algorithm decides whether a single equation s = t,
+where s and t are terms built from variables, numerals, + and σ, has a solution in natural numbers
+(with σ(0) = 0). This is the form in which Hilbert posed his tenth problem: one equation, not a
+system. Equations are data: pairs of terms, coded by an explicit Gödel numbering
+(`PSH10.Tm.encodeNat`). The same holds over the positive integers with positive numerals, where the
+numeral `num c` denotes c + 1 (`single_pos_undecidable`), and already for equations in which σ is nested at most twice
+(`single_depth_two_undecidable`, `single_pos_depth_two_undecidable`).
+
+**Systems of atomic equations** (`flat_undecidable`). No algorithm decides whether a finite system of
+equations of the forms x + y = z, x = c and σ(x) = y has a solution in natural numbers, or in
+positive integers (`flat_pos_undecidable`; positive numerals, so no convention for σ(0) is
+involved). Systems are given as data, as lists of such equations, coded by Mathlib's standard
+`Primcodable` instances.
+
+The two forms are linked by `PSH10.single_of_system`: every finite system of equations in + and σ
+has the same solutions as one equation with one extra variable per equation of the system, and
+`PSH10.flat_reduces_to_single` is a computable reduction from flat systems to single equations.
 
 Also proved: one fixed system with a parameter, with terms built freely from +, σ and numerals, whose
 solvability, finiteness of solutions, and solvability in positive integers are not computable
 (`PSH10.plusSigma_undecidable`, `plusSigma_finiteness_undecidable`, `plusSigma_positive_undecidable`);
 and every computably enumerable set is the projection of the solution set of a finite +σ system
-(`PSH10.plusSigma_re`, `plusSigma_re_normal`).
+(`PSH10.plusSigma_re`, `plusSigma_re_normal`), and is also defined by a single equation with a numeral
+parameter (`PSH10.single_re`; `PSH10.single_param_undecidable` is the single-equation form of the
+parametrized theorem).
 
 The proof is elementary. σ(n) = n + 1 picks out the primes, and "n odd and σ(n) odd" picks out the odd
 squares. A prime window gives q ↦ q² on primes. The anchoring lemma (`PlusSigma.anchor`): if X ≥ r² is
 an odd square, x ≤ 2r + 2, and X + 4x + 4 is an odd square, then X = x². With a prime r > 4h it pins
 (r + 2h)² and (r + 4h)², and 8h² = r² + (r + 4h)² − 2(r + 2h)². So squaring, and hence multiplication,
-is existentially definable from + and σ, and the DPRM theorem finishes. The full argument fits on one
-page: [docs/proof.md](docs/proof.md).
+is existentially definable from + and σ, and the DPRM theorem finishes.
+
+From systems to one equation: σ(2n) = 2σ(n) + σ(m), where m is the odd part of n, so
+σ(2n) ≥ 2σ(n) + 1 for every n ≥ 1, with equality exactly when n is a power of 2
+(`PlusSigma.P2L_eq_P2R_iff`). Two powers of 2 add up to a power of 2 only when they are equal, so
+a = b exactly when some c makes a + c + 1, b + c + 1 and their sum powers of 2
+(`PlusSigma.eq_of_GadL_eq_GadR`). Each equation of a system becomes three such tests, and because
+all the test inequalities point the same way, their sum is an equality only when each one is.
+
+The full argument fits on one page: [docs/proof.md](docs/proof.md).
 
 ## 2. Supporting result: the DPRM theorem and Hilbert's tenth problem, in Lean
 
@@ -70,7 +93,7 @@ You need about 8 GB of free disk space (most of it for Mathlib's prebuilt files)
    lake build
    ```
 
-   `lake build` compiles the nine files of this library (a few minutes) and should end with
+   `lake build` compiles the ten files of this library (a few minutes) and should end with
    `Build completed successfully`.
 4. Check the axioms:
 
@@ -96,6 +119,7 @@ every push.
 | `PlusSigmaH10/Systems.lean` | Terms, equations and systems in + and σ |
 | `PlusSigmaH10/Main.lean` | The parametrized theorems, in strict normal form |
 | `PlusSigmaH10/DecisionProblem.lean` | The decision problem with systems as data; r.e. ⇒ +σ-definable |
+| `PlusSigmaH10/SingleEquation.lean` | Powers of two from σ; every system is one equation; single equations are undecidable |
 | `CheckAxioms.lean` | Prints the axioms of the main theorems |
 | `docs/proof.md` | The proof on one page |
 | `CLAUDE.md` | Rules for AI-assisted development of this repository |
@@ -105,16 +129,25 @@ every push.
 
 * The DPRM statement is the unary form (predicates on ℕ); the form for subsets of ℕᵏ follows by
   pairing but is not stated, and the converse (Diophantine ⇒ r.e.) is not formalized.
-* `plusSigma_re` is one direction only.
-* The systems are obtained through existential statements; no explicit system is printed.
-* Nothing is claimed about single equations: whether one equation in + and σ can already be
-  undecidable is open.
+* `plusSigma_re` and `single_re` are one direction only.
+* The systems and equations are obtained through existential statements; none is printed.
+* The single equations produced apply σ to terms that themselves contain σ (nesting depth 2,
+  `PSH10.depth_collapse_le`). Nothing is claimed about *single* equations in which σ is applied
+  only to σ-free terms (depth 1); that class contains the odd perfect number equation, and whether it
+  is decidable is not settled here (no literature search on this question yet). Systems of depth 1
+  are undecidable (`flat_undecidable`).
 * The theorem says nothing about any particular equation, such as the odd perfect number question.
 
 ## Open questions
 
-* **Single equations.** Is solvability of a single equation s = t, with terms built from +, σ and
-  numerals, undecidable?
+* **Single equations of depth 1** (not settled here). Is solvability undecidable for single equations
+  in which σ is applied only to σ-free terms, that is, equations a₁σ(L₁) + ⋯ + aₖσ(Lₖ) = L₀ with
+  integer coefficients aᵢ and affine forms Lᵢ with non-negative coefficients? (With nesting depth 2 it is undecidable:
+  `single_depth_two_undecidable`.)
+  The odd perfect number equation σ(2y + 1) = 4y + 2 is of this kind, and so is
+  σ(2Q) + σ(Q + 1) = 2σ(Q) + Q + 3, whose solutions are exactly the powers of 2 with Q + 1 prime
+  (`PlusSigma.fermat_equation_iff`; Q + 1 is then 2 or a Fermat prime, and a seventh solution would
+  be a new Fermat prime).
 * **Büchi's problem, logical half.** Büchi's problem asks whether long sequences of squares with
   constant second difference 2 must be consecutive; a positive answer would make equations in + and the
   squares undecidable, and would also imply the theorem here. By the anchoring lemma, it would be
@@ -127,6 +160,7 @@ every push.
 
 The theorem was first proved on 8 December 2026 through the Green–Tao theorem on linear equations in
 primes, with Green–Tao as a stated hypothesis in Lean. On 9 December the anchoring lemma made the proof
-elementary and removed the hypothesis. Independent reviews by fresh AI agents checked the proofs, the
-Lean statements and the decision-problem formalization; none found a serious error. The development
-was done with Claude (Anthropic).
+elementary and removed the hypothesis. The single-equation theorem was proved on 10 December 2026.
+Independent reviews by fresh AI agents checked the proofs, the Lean statements, the decision-problem
+formalization and the single-equation module (the last on 10 December 2026); none found a serious
+error. The development was done with Claude (Anthropic).

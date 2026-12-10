@@ -47,9 +47,37 @@ solvability of such systems (`PSH10.plusSigma_undecidable`). With systems given 
 atomic equations x + y = z, x = c, σ(x) = y, the statement is `PSH10.flat_undecidable`; over the
 positive integers it is `PSH10.flat_pos_undecidable`.
 
+**Step 8, one equation instead of a system.**
+
+*Powers of two* (`PlusSigma.sigma_two_mul_of_odd_part`, `P2R_le_P2L`, `P2L_eq_P2R_iff`). Write
+n = 2ᵏm with m odd. Then σ(n) = (2ᵏ⁺¹ − 1)σ(m) and σ(2n) = (2ᵏ⁺² − 1)σ(m), so
+σ(2n) = 2σ(n) + σ(m). Hence σ(2n) ≥ 2σ(n) + 1 for every n ≥ 1, with equality exactly when m = 1,
+that is, when n is a power of 2.
+
+*Equality gadget* (`PlusSigma.eq_of_GadL_eq_GadR`, `GadL_eq_GadR_wit`). For natural numbers a, b:
+a = b exactly when there is a c such that a + c + 1, b + c + 1 and (a + c + 1) + (b + c + 1) are all
+powers of 2. Indeed 2ⁱ + 2ʲ = 2ᵏ forces i = j (if i < j then 2ʲ < 2ⁱ + 2ʲ < 2ʲ⁺¹); conversely, if
+a = b take c = 2ᵃ⁺¹ − a − 1.
+
+*Merging* (`PSH10.single_of_system`). Let s₁ = t₁, …, sₘ = tₘ be a system. For each i take a new
+variable cᵢ and put Nᵢ₁ = sᵢ + cᵢ + 1, Nᵢ₂ = tᵢ + cᵢ + 1, Nᵢ₃ = Nᵢ₁ + Nᵢ₂. The single equation is
+
+    Σᵢ [σ(2Nᵢ₁) + σ(2Nᵢ₂) + σ(2Nᵢ₃)]  =  Σᵢ [2σ(Nᵢ₁) + 2σ(Nᵢ₂) + 2σ(Nᵢ₃) + 3].
+
+Each of the 3m differences σ(2N) − 2σ(N) − 1 is ≥ 0, so the left side is never smaller than the right
+side (`PSH10.single_le`), and the two sides are equal exactly when every N is a power of 2, that is,
+when sᵢ = tᵢ for every i, for suitable cᵢ. So the system and the single equation have the same
+solutions in the original variables. Hence no algorithm decides solvability of single equations
+(`PSH10.single_undecidable`; equations are data, and `PSH10.flat_reduces_to_single` is the
+computable reduction from flat systems). The same argument works over the positive integers
+(`PSH10.single_pos_undecidable`). In the equations produced, σ is applied to terms that contain σ
+(for an atomic equation σ(x) = y the gadget contains σ(2σ(x) + 2c + 2)).
+
 **What the proof uses.** Beyond DPRM: the divisor characterization of primes, the parity of σ on odd
 numbers, the factorizations of 2q for a prime q, and the infinitude of primes. Nothing analytic.
 
 **What the theorem does not say.** It says nothing about any particular equation. The odd perfect
-number question (∃n odd with σ(n) = 2n) is one +σ sentence; the theorem neither settles it nor shows it
-undecidable or independent of ZFC.
+number question (∃n odd with σ(n) = 2n) is one +σ equation; the theorem neither settles it nor shows it
+undecidable or independent of ZFC. Step 8 produces equations of nesting depth 2; whether single
+equations with σ applied only to σ-free terms (the shape of the odd perfect number equation) are
+undecidable is not settled here.

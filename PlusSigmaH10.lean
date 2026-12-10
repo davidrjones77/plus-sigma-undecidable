@@ -6,6 +6,7 @@ import PlusSigmaH10.DPRM
 import PlusSigmaH10.Systems
 import PlusSigmaH10.Main
 import PlusSigmaH10.DecisionProblem
+import PlusSigmaH10.SingleEquation
 
 /-!
 # Hilbert's tenth problem in Lean, and for addition with the sum-of-divisors function
@@ -48,4 +49,29 @@ The proof is elementary:
   `(r + 4h)²`, and `8h² = r² + (r + 4h)² − 2(r + 2h)²`; so squaring and multiplication are
   existentially definable from `+` and `σ`;
 * DPRM (part 1) then gives undecidability.
+
+## 3. Single equations (`PlusSigmaH10.SingleEquation`)
+
+Hilbert's own form of the problem: one equation instead of a system.
+
+* `PSH10.single_undecidable` — no algorithm decides whether a single equation `s = t`, with `s`, `t`
+  terms built from variables, numerals, `+` and `σ`, has a solution in `ℕ`. Equations are data,
+  coded by the explicit Gödel numbering `PSH10.Tm.encodeNat`.
+* `PSH10.single_pos_undecidable` — the same over the positive integers, with positive numerals.
+* `PSH10.single_depth_two_undecidable` — already for equations in which `σ` is nested at most twice
+  (the equations produced by the reduction have this form: `PSH10.depth_collapse_le`).
+* `PSH10.single_of_system` — every finite system has the same solutions as one equation
+  (`PSH10.single`, with one new variable per equation); `PSH10.flat_reduces_to_single` is the
+  computable reduction from flat systems.
+* `PSH10.single_param_undecidable`, `PSH10.single_re` — one fixed equation with a numeral parameter
+  whose solvability is not computable; every computably enumerable set is defined by a single
+  equation with a numeral parameter.
+
+The proof: `σ(2n) = 2σ(n) + σ(m)` with `m` the odd part of `n`, so `2σ(n) + 1 ≤ σ(2n)` for every
+`n ≥ 1`, with equality exactly at the powers of two (`PlusSigma.P2R_le_P2L`,
+`PlusSigma.P2L_eq_P2R_iff`). Two powers of two add up to a power of two only when they are equal, so
+`a = b` exactly when some `c` makes `a + c + 1`, `b + c + 1` and their sum powers of two
+(`PlusSigma.eq_of_GadL_eq_GadR`, `PlusSigma.GadL_eq_GadR_wit`). Each equation of a system becomes three
+such tests; all the test inequalities point the same way, so their sum is an equality only when each
+one is.
 -/
