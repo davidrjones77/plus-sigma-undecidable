@@ -1,6 +1,6 @@
 # Equations in addition and the sum-of-divisors function are undecidable
 
-David R. Jones · [davidrjones77.github.io](https://davidrjones77.github.io) · December 2026
+David R. Jones · December 2026
 
 Two results, both proved in Lean 4 with Mathlib, with no `sorry`, no hypothesis and only the standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
