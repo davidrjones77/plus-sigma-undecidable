@@ -72,11 +72,17 @@ coefficients has a solution in natural numbers.
 Mathlib contains Matiyasevich's theorem that exponentiation is Diophantine (`pow_dioph`, by Mario
 Carneiro), the framework of Diophantine sets, and the halting problem; its file
 `Mathlib/NumberTheory/Dioph.lean` lists finishing Hilbert's tenth problem as a to-do. This repository
-completes it: Davis's bounded universal quantifier theorem (`DPRM.forall_lt_dioph`), primitive
-recursive functions are Diophantine (`DPRM.primrec_dioph`), r.e. sets are Diophantine
-(`DPRM.re_dioph`), and Hilbert's tenth problem (`DPRM.hilbert_tenth`). As far as searches on 8–9
-December 2026 show, DPRM had been fully formalized before in Coq, Isabelle and Mizar, but not in Lean.
-Showcase file: [`PlusSigmaH10/DPRM.lean`](PlusSigmaH10/DPRM.lean).
+proves what the +σ results need on top of it: Davis's bounded universal quantifier theorem
+(`DPRM.forall_lt_dioph`), primitive recursive functions are Diophantine (`DPRM.primrec_dioph`), r.e.
+sets are Diophantine (`DPRM.re_dioph`), and Hilbert's tenth problem (`DPRM.hilbert_tenth`), in the
+unary form and in one direction. Showcase file: [`PlusSigmaH10/DPRM.lean`](PlusSigmaH10/DPRM.lean).
+
+**Prior work.** This is not the first DPRM in Lean. Cameron Freer's
+[hilbert10](https://github.com/cameronfreer/hilbert10) (public since August 2026, release v1.0.0)
+proves DPRM in Lean 4 with Mathlib in a stronger form: both directions, for predicates on tuples,
+together with Hilbert's tenth problem over ℕ and over ℤ, the degree-four case and a universal
+polynomial. Our proof was written independently. The full DPRM theorem had also been formalized in Coq
+(Larchey-Wendling and Forster), Isabelle (Bayer et al.) and Mizar (Pąk). Checked 10 December 2026.
 
 ## Building
 

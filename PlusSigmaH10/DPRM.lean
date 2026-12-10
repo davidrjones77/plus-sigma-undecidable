@@ -30,8 +30,11 @@ Proved in this repository, on top of that:
 * `DPRM.re_dioph` — every r.e. predicate on `ℕ` is Diophantine (via the Kleene normal form);
 * `DPRM.hilbert_tenth` — Hilbert's tenth problem, by reduction from the halting problem.
 
-As far as dated searches (8–9 December 2026) show, the full DPRM theorem had been formalized before in
-Coq (Larchey-Wendling and Forster), Isabelle (Bayer et al.) and Mizar (Pąk), but not in Lean.
+The full DPRM theorem had been formalized before in Coq (Larchey-Wendling and Forster), Isabelle
+(Bayer et al.) and Mizar (Pąk), and in Lean 4 with Mathlib by Cameron Freer
+(<https://github.com/cameronfreer/hilbert10>, public since August 2026, in a stronger form: both
+directions, predicates on tuples, Hilbert's tenth problem over ℕ and ℤ). This proof was written
+independently (checked 10 December 2026).
 
 The statement here is the unary form (predicates on `ℕ`); the form for subsets of `ℕᵏ` follows by
 Diophantine pairing but is not stated, and the converse (Diophantine ⇒ r.e.) is not formalized.
