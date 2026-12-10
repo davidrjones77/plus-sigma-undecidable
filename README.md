@@ -206,4 +206,6 @@ primes, with Green–Tao as a stated hypothesis in Lean. On 9 December the ancho
 elementary and removed the hypothesis. The single-equation theorem was proved on 10 December 2026.
 Independent reviews by fresh AI agents checked the proofs, the Lean statements, the decision-problem
 formalization and the single-equation module (the last on 10 December 2026); none found a serious
-error. The development was done with Claude (Anthropic).
+error. The results, proofs, Lean formalization and article were developed with substantial assistance
+from the AI system Claude (Anthropic); David R. Jones, an amateur with a background in software
+engineering, directed and checked the work and is responsible for its content.
