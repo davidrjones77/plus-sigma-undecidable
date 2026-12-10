@@ -51,7 +51,7 @@ Let $\sigma(n)$ denote the sum of the positive divisors of $n$. We show that the
 
 Hilbert's tenth problem asked for an algorithm deciding whether a polynomial equation with integer coefficients has an integer solution. By the work of Davis, Putnam, Robinson and Matiyasevich \cite{DPR61,Mat70,Davis73} no such algorithm exists: every computably enumerable subset of $\N$ is Diophantine. In logical terms, the existential theory of $\langle\N;+,\times,0,1\rangle$ is undecidable. Presburger \cite{Pres29} showed that the full first-order theory of $\langle\N;+\rangle$ is decidable, and much work since has asked which expansions of Presburger arithmetic by a ``weak'' form of multiplication remain decidable; see the survey of B\`es \cite{Bes02}.
 
-For the existential fragment, the best-known question of this kind is B\"uchi's problem \cite{Lip90,PPV10}: a positive answer would make multiplication existentially definable in $\langle\Z;+,\mathrm{Sq},0,1\rangle$, where $\mathrm{Sq}$ is the set of squares, and so make the existential theory of that structure undecidable. Vojta \cite{Voj00} showed that the Bombieri--Lang conjecture implies a positive answer. For arithmetic functions, Karimov, Nieuwveld and Ouaknine \cite{KNO26} recently proved that the full first-order theory of $\langle\N;0,1,<,\sigma\rangle$ is undecidable. In the other direction, the existential theory of Presburger arithmetic expanded with the sets of powers of two integers $\alpha,\beta>1$ is decidable \cite{KLNOW25}.
+For the existential fragment, the best-known question of this kind is B\"uchi's problem \cite{Lip90,PPV10}: a positive answer would make multiplication existentially definable in $\langle\Z;+,\mathrm{Sq},0,1\rangle$, where $\mathrm{Sq}$ is the set of squares, and so make the existential theory of that structure undecidable. Vojta \cite{Voj00} showed that the Bombieri--Lang conjecture implies a positive answer. For the full first-order theory, the problem for $+$ and $\sigma$ is not new: Putnam \cite{Put57} showed that addition and the set of squares define multiplication, and since an odd number $x$ is a square exactly when $\sigma(x)$ is odd, multiplication is first-order definable in $\langle\N;+,\sigma\rangle$ and in $\langle\N;+,\tau\rangle$; both structures appear in Korec's list of structures that define $+$ and $\times$ \cite[items 3.8, 3.9 of Section 2]{Kor01}. Their first-order theories are therefore undecidable. The definitions obtained in this way use universal quantifiers, and the results of this article concern the existential fragment. Karimov, Nieuwveld and Ouaknine \cite{KNO26} recently proved that the full first-order theory of $\langle\N;0,1,<,\sigma\rangle$ is undecidable. In the other direction, the existential theory of Presburger arithmetic expanded with the sets of powers of two integers $\alpha,\beta>1$ is decidable \cite{KLNOW25}.
 
 Throughout, $\sigma(n)=\sum_{d\mid n}d$ for $n\ge 1$ and $\sigma(0)=0$. A \emph{$(+,\sigma)$-term} is built from variables and natural-number constants by $+$ and $\sigma$, with arbitrary nesting; a $(+,\sigma)$-equation is an equation $s=t$ between two such terms.
 
@@ -351,6 +351,11 @@ C.~Freer,
 \emph{Hilbert's tenth problem in Lean}, software, version 2.4.0 (2026),
 \url{https://github.com/cameronfreer/hilbert10}.
 
+\bibitem{Kor01}
+I.~Korec,
+\emph{A list of arithmetical structures complete with respect to the first-order definability},
+Theoret. Comput. Sci. \textbf{257} (2001), 115--151.
+
 \bibitem{KLNOW25}
 T.~Karimov, F.~Luca, J.~Nieuwveld, J.~Ouaknine and J.~Worrell,
 \emph{On the decidability of Presburger arithmetic expanded with powers},
@@ -400,6 +405,11 @@ in: Comptes Rendus du I Congr\`es de Math\'ematiciens des Pays Slaves, Warsaw (1
 H.~Pasten, T.~Pheidas and X.~Vidaux,
 \emph{A survey on B\"uchi's problem: new presentations and open problems},
 Zap. Nauchn. Sem. POMI \textbf{377} (2010), 111--140; English transl. in J. Math. Sci. (N.Y.) \textbf{171} (2010), 765--781.
+
+\bibitem{Put57}
+H.~Putnam,
+\emph{Decidability and essential undecidability},
+J. Symbolic Logic \textbf{22} (1957), 39--54.
 
 \bibitem{Voj00}
 P.~Vojta,
