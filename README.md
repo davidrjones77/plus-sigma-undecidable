@@ -54,6 +54,8 @@ a = b exactly when some c makes a + c + 1, b + c + 1 and their sum powers of 2
 all the test inequalities point the same way, their sum is an equality only when each one is.
 
 The full argument fits on one page: [docs/proof.md](docs/proof.md).
+The article, with full proofs and references: [paper/plus-sigma.pdf](paper/plus-sigma.pdf) (LaTeX source
+[paper/plus-sigma.tex](paper/plus-sigma.tex)).
 
 ## 2. Supporting result: the DPRM theorem and Hilbert's tenth problem, in Lean
 
@@ -128,6 +130,7 @@ every push.
 | `PlusSigmaH10/SingleEquation.lean` | Powers of two from σ; every system is one equation; single equations are undecidable |
 | `CheckAxioms.lean` | Prints the axioms of the main theorems |
 | `docs/proof.md` | The proof on one page |
+| `paper/plus-sigma.tex`, `paper/plus-sigma.pdf` | The article (LaTeX source and PDF) |
 | `CLAUDE.md` | Rules for AI-assisted development of this repository |
 | `scripts/cloud-setup.sh` | Toolchain setup for a Claude Code cloud environment |
 
