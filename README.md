@@ -62,7 +62,9 @@ systems in ⟨ℕ; +, primes, squares⟩ (`FlatLang.primeSq_undecidable`), in �
 (`FlatLang.tau_undecidable`), also with nested terms such as τ(τ(x) + y)
 (`FlatLang.primeSqTerm_undecidable`, `FlatLang.tauTerm_undecidable`,
 `FlatLang.primeSqTermInt_undecidable`). With the squares alone, undecidability would follow from a positive
-answer to Büchi's problem.
+answer to Büchi's problem; for the range of any integer-valued polynomial of degree at least 2,
+Pasten and Vidaux (Israel J. Math. 216, 2016) derive existential definability of multiplication from a
+conjecture of Caporaso, Harris and Mazur.
 
 The full argument fits on one page: [docs/proof.md](docs/proof.md).
 The article, with full proofs and references: [paper/plus-sigma.pdf](paper/plus-sigma.pdf) (LaTeX source
