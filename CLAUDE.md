@@ -18,6 +18,8 @@ systems, and the theorems listed in `PlusSigmaH10.lean`). Read
 - Keep `README.md`'s "What is not claimed" section true. Update it when a gap is closed.
 - Work on a branch and open a pull request; do not push to `main` directly. The GitHub workflow must
   pass before merging.
+- Claude may merge its own pull requests into `main` once the GitHub workflow has passed on the
+  pull request's latest commit (Dave, 10 December 2026). Use a merge commit, not a force push.
 - Cite exact theorem names when describing results.
 
 ## Owner
