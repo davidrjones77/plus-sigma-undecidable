@@ -64,7 +64,8 @@ systems in ⟨ℕ; +, primes, squares⟩ (`FlatLang.primeSq_undecidable`), in �
 `FlatLang.primeSqTermInt_undecidable`). With the squares alone, undecidability would follow from a positive
 answer to Büchi's problem; for the range of any integer-valued polynomial of degree at least 2,
 Pasten and Vidaux (Israel J. Math. 216, 2016) derive existential definability of multiplication from a
-conjecture of Caporaso, Harris and Mazur.
+conjecture of Caporaso, Harris and Mazur. Cégielski, Richard and Vsemirnov (arXiv:math/0609554, 2006) show
+that multiplication is existentially definable from +, 1 and x ↦ x·f(x) for every f in a class they define.
 
 The full argument fits on one page: [docs/proof.md](docs/proof.md).
 The article, with full proofs and references: [paper/plus-sigma.pdf](paper/plus-sigma.pdf) (LaTeX source
