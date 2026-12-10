@@ -8,6 +8,7 @@ import PlusSigmaH10.Main
 import PlusSigmaH10.DecisionProblem
 import PlusSigmaH10.SingleEquation
 import PlusSigmaH10.FlatLanguages
+import PlusSigmaH10.NestedTerms
 
 /-!
 # Hilbert's tenth problem in Lean, and for addition with the sum-of-divisors function
@@ -89,4 +90,7 @@ The proof uses `σ` only to define the primes and the odd squares. For every *fl
 Applications: `FlatLang.primeSq_undecidable` (`⟨ℕ; +, P, Sq⟩`), `FlatLang.tau_undecidable`
 (`⟨ℕ; +, τ⟩`, with `τ` the number of divisors), `FlatLang.primeSqInt_undecidable` (`⟨ℤ; +, P, Sq⟩`),
 and the definitions of multiplication `FlatLang.primeSq_mulDef`, `FlatLang.tau_mulDef`.
+With arbitrary terms (`PlusSigmaH10.NestedTerms`): `FlatLang.primeSqTerm_undecidable`,
+`FlatLang.tauTerm_undecidable` (`τ` nested freely), `FlatLang.primeSqTermInt_undecidable`. Also
+`FlatLang.totient_two_mul_eq_iff`: `φ(2n) = n` exactly at the powers of two.
 -/

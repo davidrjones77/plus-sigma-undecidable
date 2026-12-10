@@ -75,7 +75,7 @@ Without the primes, undecidability of the existential theory of $\langle\Z;+,\ma
 
 \subsection*{Method} The squares of primes are existentially definable from $+$ and $\sigma$ by a short argument (Section~\ref{sec:window}). The key step is to pass from squaring on the primes to squaring on all of $\N$. This is done by the \emph{anchoring lemma} (Lemma~\ref{lem:anchor}): an odd square $X$ which is known to satisfy $X\ge r^2$, is determined exactly as $X=x^2$ by the single extra condition that $X+4x+4$ is an odd square, provided $x\le 2r+2$. Taking a prime $r>4h$, one anchors $(r+2h)^2$ and $(r+4h)^2$ and recovers $h^2$ from the identity $8h^2=r^2+(r+4h)^2-2(r+2h)^2$. For Theorem~B, the identity $\sigma(2N)=2\sigma(N)+\sigma(m)$, with $m$ the odd part of $N$, yields an equation which holds identically as an inequality and becomes an equality exactly at the powers of $2$; since equality of two numbers reduces to three such conditions, all equations of a system can be added into one.
 
-\subsection*{Formalization} Theorems A, B and C (for finite systems of atomic formulas), and the DPRM theorem in the form used here, have been formalized in Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib20}; see Section~\ref{sec:lean}.
+\subsection*{Formalization} Theorems A, B and C, and the DPRM theorem in the form used here, have been formalized in Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib20}; see Section~\ref{sec:lean}.
 
 \subsection*{Organization} Section~\ref{sec:prelim} fixes notation. Sections \ref{sec:primes}--\ref{sec:mult} define primes, odd squares, squares of primes, squaring and multiplication. Section~\ref{sec:thmA} proves Theorems A and C, and Section~\ref{sec:single} proves Theorem~B. Section~\ref{sec:lean} describes the formalization and Section~\ref{sec:open} lists open problems.
 
@@ -261,13 +261,15 @@ Lean name & Content \\
 \lean{PSH10.single\_re} & First part of Corollary \ref{cor:re}\\
 \lean{FlatLang.mulDef\_of\_primes\_oddSq} & Multiplication from primes and odd squares, in any expansion by finitely many unary or binary relations\\
 \lean{FlatLang.primeSq\_mulDef}, \lean{tau\_mulDef} & Multiplication in $\langle\N;+,\Prime,\mathrm{Sq}\rangle$ and $\langle\N;+,\tau\rangle$\\
-\lean{FlatLang.primeSq\_undecidable}, \lean{tau\_undecidable}, \lean{primeSqInt\_undecidable} & Theorem C\\
+\lean{FlatLang.primeSq\_undecidable}, \lean{tau\_undecidable}, \lean{primeSqInt\_undecidable} & Theorem C, atomic formulas\\
+\lean{FlatLang.primeSqTerm\_undecidable}, \lean{tauTerm\_undecidable}, \lean{primeSqTermInt\_undecidable} & Theorem C, arbitrary terms\\
+\lean{FlatLang.totient\_two\_mul\_eq\_iff} & $\varphi(2n)=n$ exactly at the powers of $2$ (Section~\ref{sec:open})\\
 \bottomrule
 \end{tabular}
 \caption{Main statements of the formalization.}\label{tab:lean}
 \end{table}
 
-The decision problems are stated as properties of systems or equations given as data. For Theorems A and C, a system is a list of atomic formulas coded by Mathlib's standard encodings of sums, products and lists. For Theorem B, terms are coded by an explicit bijection with $\N$ (a variable $x$ has code $4x$, a constant $n$ has code $4n+1$, a sum has code $4\langle a,b\rangle+2$ and $\sigma$ of a term has code $4a+3$, where $\langle\cdot,\cdot\rangle$ is Mathlib's pairing function), and undecidability is the statement that the set of codes of solvable equations is not computable in Mathlib's sense. The reductions in the proofs of Theorems A, B and C are formalized as computable many-one reductions.
+The decision problems are stated as properties of systems or equations given as data. For Theorems A and C, a system is a list of atomic formulas coded by Mathlib's standard encodings of sums, products and lists. For Theorem B, terms are coded by an explicit bijection with $\N$ (a variable $x$ has code $4x$, a constant $n$ has code $4n+1$, a sum has code $4\langle a,b\rangle+2$ and $\sigma$ of a term has code $4a+3$, where $\langle\cdot,\cdot\rangle$ is Mathlib's pairing function), and undecidability is the statement that the set of codes of solvable equations is not computable in Mathlib's sense. The reductions in the proofs of Theorems A, B and C are formalized as computable many-one reductions. The second part of Corollary~\ref{cor:re}, a standard consequence of the first, is not formalized.
 
 The formalization includes a proof of the DPRM theorem in its unary form, built on Carneiro's Lean proof that exponentiation is Diophantine \cite{Car18}. Complete formal proofs of DPRM had earlier been given in Coq \cite{LWF19} and Isabelle \cite{AFP-DPRM}, and, in Lean~4 with Mathlib, by Freer \cite{Freer26}, whose development also covers the many-dimensional form, both directions, and Hilbert's original question over $\Z$.
 
