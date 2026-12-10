@@ -91,6 +91,8 @@ Writing a polynomial equation with nonnegative coefficients and introducing a ne
 
 \section{Primes and odd squares}\label{sec:primes}
 
+The proof of Theorem~A uses $\sigma$ only to define two sets, the primes and the odd squares; everything after this section is built from these two sets and addition.
+
 \begin{lemma}\label{lem:prime}
 For $n\in\N$, $\sigma(n)=n+1$ if and only if $n$ is prime.
 \end{lemma}
@@ -109,6 +111,8 @@ All divisors of an odd $n$ are odd, so $\sigma(n)\equiv\tau(n)\pmod 2$, and $\ta
 \end{proof}
 
 \section{Squares of primes}\label{sec:window}
+
+We first obtain squaring on the primes; Section~\ref{sec:anchor} extends it to all of $\N$.
 
 \begin{lemma}[prime window]\label{lem:window}
 Let $q\ge 7$ be prime. The only odd square $y$ such that $y+8q$ and $y+16q+8$ are also odd squares is $y=(2q-1)^2$.
