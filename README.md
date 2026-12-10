@@ -141,6 +141,7 @@ every push.
 | `CheckAxioms.lean` | Prints the axioms of the main theorems |
 | `docs/proof.md` | The proof on one page |
 | `paper/plus-sigma.tex`, `paper/plus-sigma.pdf` | The article (LaTeX source and PDF) |
+| `LICENSE`, `paper/LICENSE` | Apache 2.0 for the code; CC BY 4.0 for the article and docs |
 | `CLAUDE.md` | Rules for AI-assisted development of this repository |
 | `scripts/cloud-setup.sh` | Toolchain setup for a Claude Code cloud environment |
 
@@ -178,6 +179,12 @@ every push.
   many r.
 * **Finiteness.** Is "the system has only finitely many solutions" Σ₂-complete for +σ systems? (For
   ordinary Diophantine equations this is open.)
+
+## License
+
+The Lean code and the rest of this repository are licensed under the Apache License 2.0
+([LICENSE](LICENSE)), the license used by Mathlib. The article in `paper/` and the documentation in
+`docs/` are licensed under CC BY 4.0 ([paper/LICENSE](paper/LICENSE)). Copyright 2026 David R. Jones.
 
 ## Provenance
 
