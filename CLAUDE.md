@@ -2,7 +2,8 @@
 
 This repository contains two results, fully proved in Lean 4 with Mathlib: the DPRM theorem with the
 unsolvability of Hilbert's tenth problem (`PlusSigmaH10/DPRM.lean`), and the undecidability of
-equations in + and σ (`PSH10.flat_undecidable` and the theorems listed in `PlusSigmaH10.lean`). Read
+equations in + and σ (`PSH10.single_undecidable` for single equations, `PSH10.flat_undecidable` for
+systems, and the theorems listed in `PlusSigmaH10.lean`). Read
 `README.md` and `docs/proof.md` first.
 
 ## Rules

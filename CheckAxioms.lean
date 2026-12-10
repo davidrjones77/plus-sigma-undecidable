@@ -16,7 +16,19 @@ import PlusSigmaH10
 #print axioms PSH10.plusSigma_re
 #print axioms PSH10.plusSigma_re_normal
 
+-- 3. Single equations
+#print axioms PSH10.single_undecidable
+#print axioms PSH10.single_pos_undecidable
+#print axioms PSH10.single_depth_two_undecidable
+#print axioms PSH10.single_of_system
+#print axioms PSH10.flat_reduces_to_single
+#print axioms PSH10.flat_pos_reduces_to_single_pos
+#print axioms PSH10.single_param_undecidable
+#print axioms PSH10.single_re
+
 -- The key lemmas
 #print axioms PlusSigma.anchor
 #print axioms PlusSigma.sq_iff
 #print axioms PlusSigma.mul_iff
+#print axioms PlusSigma.P2L_eq_P2R_iff
+#print axioms PlusSigma.eq_of_GadL_eq_GadR
