@@ -35,6 +35,11 @@ import PlusSigmaH10
 #print axioms FlatLang.tau_mulDef
 #print axioms FlatLang.tau_undecidable
 #print axioms FlatLang.primeSqInt_undecidable
+#print axioms FlatLang.primeSqTerm_undecidable
+#print axioms FlatLang.tauTerm_undecidable
+#print axioms FlatLang.primeSqTermInt_undecidable
+#print axioms FlatLang.totient_two_mul_le
+#print axioms FlatLang.totient_two_mul_eq_iff
 
 -- The key lemmas
 #print axioms PlusSigma.anchor

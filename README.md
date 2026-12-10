@@ -59,7 +59,9 @@ those two sets, multiplication is existentially definable (`FlatLang.mulDef_of_p
 solvability of systems is undecidable (`FlatLang.undecidable_of_mulDef`). Hence no algorithm decides
 systems in ⟨ℕ; +, primes, squares⟩ (`FlatLang.primeSq_undecidable`), in ⟨ℤ; +, primes, squares⟩
 (`FlatLang.primeSqInt_undecidable`), or in ⟨ℕ; +, τ⟩ with τ the number of divisors
-(`FlatLang.tau_undecidable`). With the squares alone, undecidability would follow from a positive
+(`FlatLang.tau_undecidable`), also with nested terms such as τ(τ(x) + y)
+(`FlatLang.primeSqTerm_undecidable`, `FlatLang.tauTerm_undecidable`,
+`FlatLang.primeSqTermInt_undecidable`). With the squares alone, undecidability would follow from a positive
 answer to Büchi's problem.
 
 The full argument fits on one page: [docs/proof.md](docs/proof.md).
@@ -110,7 +112,7 @@ You need about 8 GB of free disk space (most of it for Mathlib's prebuilt files)
    lake build
    ```
 
-   `lake build` compiles the eleven files of this library (a few minutes) and should end with
+   `lake build` compiles the twelve files of this library (a few minutes) and should end with
    `Build completed successfully`.
 4. Check the axioms:
 
@@ -137,6 +139,7 @@ every push.
 | `PlusSigmaH10/Main.lean` | The parametrized theorems, in strict normal form |
 | `PlusSigmaH10/DecisionProblem.lean` | The decision problem with systems as data; r.e. ⇒ +σ-definable |
 | `PlusSigmaH10/FlatLanguages.lean` | Flat languages; primes and squares; the number of divisors; ℤ |
+| `PlusSigmaH10/NestedTerms.lean` | Theorem C with nested terms; φ(2n) ≤ n |
 | `PlusSigmaH10/SingleEquation.lean` | Powers of two from σ; every system is one equation; single equations are undecidable |
 | `CheckAxioms.lean` | Prints the axioms of the main theorems |
 | `docs/proof.md` | The proof on one page |
@@ -157,10 +160,12 @@ every push.
   is decidable is not settled here (no literature search on this question yet). Systems of depth 1
   are undecidable (`flat_undecidable`).
 * The theorem says nothing about any particular equation, such as the odd perfect number question.
-* Theorem C (`PlusSigmaH10/FlatLanguages.lean`) is formalized for finite systems of atomic formulas
-  in languages with unary or binary relations; the step to the full existential theory (formulas
-  with nested terms) is the usual flattening and is not formalized for these structures. Over ℤ,
+* Theorem C is formalized for finite systems of formulas with arbitrary terms
+  (`PlusSigmaH10/NestedTerms.lean`); the general form is for unary or binary relations. Over ℤ,
   undecidability is proved; existential definability of multiplication is claimed only over ℕ.
+* That a consistent theory extending Peano arithmetic cannot prove the unsolvability of some
+  single equation (second part of Corollary 8.4 of the article) is a standard consequence of
+  `PSH10.single_re` and is not formalized.
 
 ## Open questions
 
