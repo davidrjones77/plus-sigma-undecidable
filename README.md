@@ -150,6 +150,12 @@ every push.
 
 ## What is not claimed
 
+* First-order (as opposed to existential) definability of multiplication from + and σ, and from
+  + and τ, is not new: an odd number is a square exactly when σ of it is odd, and + with the
+  squares defines × (Putnam, J. Symbolic Logic 22, 1957). Both structures are listed in I. Korec,
+  *A list of arithmetical structures complete with respect to the first-order definability*,
+  Theoret. Comput. Sci. 257 (2001), items 3.8 and 3.9 of Section 2. Those definitions use universal
+  quantifiers; the results here concern the existential fragment.
 * The DPRM statement is the unary form (predicates on ℕ); the form for subsets of ℕᵏ follows by
   pairing but is not stated, and the converse (Diophantine ⇒ r.e.) is not formalized.
 * `plusSigma_re` and `single_re` are one direction only.
