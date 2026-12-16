@@ -10,9 +10,9 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 > σ, and from + with the primes and the squares, is due to H. Pasten, *Arithmetic problems around the ABC conjecture and
 > connections with logic* (PhD thesis, Queen's University, 2014), Chapter 8 (Theorem 195 and Corollary 197, over ℤ).
 > The proofs here were found independently (the article compares the two), and the Lean formalization is offered as a
-> formal record. Complete formal proofs of the DPRM theorem were given earlier in Coq, in Isabelle, and in Lean 4 with
-> Mathlib (Freer). An earlier version of this repository (8–16 December 2026) wrongly presented these results as new;
-> our literature search had missed Pasten's thesis.
+> formal record (for earlier formal proofs of the DPRM theorem, see "Prior work" below). An earlier version of this
+> repository (8–16 December 2026) wrongly stated that Theorems A, B and C of the article had not appeared in the
+> literature; our literature search had missed Pasten's thesis.
 
 ## 1. Main result: equations in + and σ are undecidable
 
@@ -224,5 +224,5 @@ elementary and removed the hypothesis. The single-equation theorem was proved on
 Independent reviews by fresh AI agents checked the proofs, the Lean statements, the decision-problem
 formalization and the single-equation module (the last on 10 December 2026); none found a serious
 error. The results, proofs, Lean formalization and article were developed with substantial assistance
-from the AI system Claude (Anthropic); David R. Jones, an amateur with a background in software
-engineering, directed and checked the work and is responsible for its content.
+from the AI system Claude (Anthropic); David R. Jones, who has a background in software engineering,
+directed and checked the work and is responsible for its content.

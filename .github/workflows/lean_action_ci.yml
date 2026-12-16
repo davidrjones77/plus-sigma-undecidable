@@ -2,7 +2,10 @@ name: Lean build
 
 on:
   push:
+    branches: [main]
+    paths-ignore: ['**.md', 'paper/**', 'docs/**', 'LICENSE']
   pull_request:
+    paths-ignore: ['**.md', 'paper/**', 'docs/**', 'LICENSE']
   workflow_dispatch:
 
 jobs:
