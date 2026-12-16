@@ -195,6 +195,22 @@ every push.
 * **Finiteness.** Is "the system has only finitely many solutions" Σ₂-complete for +σ systems? (For
   ordinary Diophantine equations this is open.)
 
+## Developments since publication (added 16 December 2026)
+
+The results above were proved 8–10 December 2026 and do not depend on anything below. The items concern the open
+questions and remarks above. All are unrefereed preprints with Lean verification reported by their authors.
+
+* **Büchi's problem.** OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (11 December 2026), proves the strong
+  Bombieri–Lang conjecture. By Vojta (Contemp. Math. 270, 2000, Theorem 0.5), Büchi's problem then has a positive answer,
+  with a length that is not explicit. So the open question "Büchi's problem, logical half" is answered: equations in +
+  and the squares are undecidable. The same preprint states a uniform bound for the rational points of curves of genus at
+  least 2. That bound bears on the conditional result of Pasten and Vidaux cited above; we have not checked whether it
+  meets their hypothesis exactly.
+* **Finiteness.** OpenAI, *Single-fold Diophantine representations* (24 September 2026), proves Matiyasevich's single-fold
+  conjecture. By Davis's argument (Proc. AMS 35, 1972), "the equation has only finitely many solutions" is then
+  Σ₂-complete for ordinary Diophantine equations. So the remark "for ordinary Diophantine equations this is open" is
+  superseded. The question for +σ systems remains open here.
+
 ## License
 
 The Lean code and the rest of this repository are licensed under the Apache License 2.0
