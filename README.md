@@ -206,6 +206,9 @@ questions and remarks above. All are unrefereed preprints with Lean verification
   and the squares are undecidable. The same preprint states a uniform bound for the rational points of curves of genus at
   least 2. That bound bears on the conditional result of Pasten and Vidaux cited above; we have not checked whether it
   meets their hypothesis exactly.
+  Combined with the parity of σ on odd numbers, a positive answer to Büchi's problem also gives a second route to
+  existential definability of multiplication in ⟨ℕ; +, σ⟩. The proofs in this repository are elementary and use none
+  of these results.
 * **Finiteness.** OpenAI, *Single-fold Diophantine representations* (24 September 2026), proves Matiyasevich's single-fold
   conjecture. By Davis's argument (Proc. AMS 35, 1972), "the equation has only finitely many solutions" is then
   Σ₂-complete for ordinary Diophantine equations. So the remark "for ordinary Diophantine equations this is open" is
