@@ -5,19 +5,14 @@ David R. Jones · December 2026
 Two results, both proved in Lean 4 with Mathlib, with no `sorry`, no hypothesis and only the standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-> **Correction (16 December 2026): prior work by Pasten.** The existential definability of multiplication from + and σ,
-> and from + with the primes and the squares, is not new. H. Pasten, *Arithmetic problems around the ABC conjecture and
-> connections with logic* (PhD thesis, Queen's University, 2014), Chapter 8, proves that multiplication is
-> positive-existentially definable over ℤ from +, the squares and the primes (Theorem 195), and deduces the same from +
-> and the divisor function, or + and σ (Corollary 197, with σ(n) = 0 for n ≤ 0). So the undecidability of systems of
-> (+, σ)-equations, and Theorem C of the article (primes and squares, and τ), were known. Our literature search of
-> December 2026 missed this, and the article's statement that Theorems A and C had not appeared in the literature is
-> withdrawn. The two proofs use σ in the same two ways (σ(n) = n + 1 for primes, parity for odd squares). Both certify a
-> lower bound from primes near a given size. Pasten then pins squares with a three-term lemma (his Theorem 193), and the
-> article with the anchoring lemma. The statements here are over ℕ and the positive integers rather than over ℤ.
-> What may remain ours (not claimed until a new, dated search is done): the single-equation theorem (no algorithm for a
-> single (+, σ)-equation, already with σ nested at most twice). The Lean formalization of DPRM is not new in substance:
-> complete formal proofs of DPRM were given earlier in Coq, in Isabelle, and in Lean 4 with Mathlib (Freer), as the article states.
+> **No novelty is claimed.** We claim no novelty for any result in this repository; any claim that a result or proof
+> here is new would need independent checking by peer review. The existential definability of multiplication from + and
+> σ, and from + with the primes and the squares, is due to H. Pasten, *Arithmetic problems around the ABC conjecture and
+> connections with logic* (PhD thesis, Queen's University, 2014), Chapter 8 (Theorem 195 and Corollary 197, over ℤ).
+> The proofs here were found independently (the article compares the two), and the Lean formalization is offered as a
+> formal record. Complete formal proofs of the DPRM theorem were given earlier in Coq, in Isabelle, and in Lean 4 with
+> Mathlib (Freer). An earlier version of this repository (8–16 December 2026) wrongly presented these results as new;
+> our literature search had missed Pasten's thesis.
 
 ## 1. Main result: equations in + and σ are undecidable
 
@@ -201,34 +196,19 @@ every push.
   σ(2Q) + σ(Q + 1) = 2σ(Q) + Q + 3, whose solutions are exactly the powers of 2 with Q + 1 prime
   (`PlusSigma.fermat_equation_iff`; Q + 1 is then 2 or a Fermat prime, and a seventh solution would
   be a new Fermat prime).
-* **Büchi's problem, logical half.** Büchi's problem asks whether long sequences of squares with
-  constant second difference 2 must be consecutive; a positive answer would make equations in + and the
-  squares undecidable. By the anchoring lemma, it would be
-  enough to certify existentially, from + and the squares alone, a lower bound X ≥ r² for unboundedly
-  many r.
-* **Finiteness.** Is "the system has only finitely many solutions" Σ₂-complete for +σ systems? (For
-  ordinary Diophantine equations this is open.)
-
-## Developments since publication (added 16 December 2026)
-
-The results above were proved 8–10 December 2026 and do not depend on anything below. The items concern the open
-questions and remarks above. All are unrefereed preprints with Lean verification reported by their authors.
-
-* **Büchi's problem.** OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (11 December 2026), proves the strong
-  Bombieri–Lang conjecture. By Vojta (Contemp. Math. 270, 2000, Theorem 0.5), Büchi's problem then has a positive answer,
-  with a length that is not explicit. So the open question "Büchi's problem, logical half" is answered: equations in +
-  and the squares are undecidable. Pasten and Vidaux note that their hypothesis (a bound on the rational points of curves of
-  genus g ≥ 2 depending only on g and the degree of the number field) follows from the Bombieri–Lang conjecture, by
-  Pacelli (Duke Math. J. 88, 1997). So their theorem cited above also no longer needs a conjecture: for every
-  integer-valued polynomial of degree at least 2, multiplication is positive-existentially definable from + and its
-  range.
-  Combined with the parity of σ on odd numbers, a positive answer to Büchi's problem also gives a second route to
-  existential definability of multiplication in ⟨ℕ; +, σ⟩. The proofs in this repository are elementary and use none
-  of these results.
-* **Finiteness.** OpenAI, *Single-fold Diophantine representations* (24 September 2026), proves Matiyasevich's single-fold
-  conjecture. By Davis's argument (Proc. AMS 35, 1972), "the equation has only finitely many solutions" is then
-  Σ₂-complete for ordinary Diophantine equations. So the remark "for ordinary Diophantine equations this is open" is
-  superseded. The question for +σ systems remains open here.
+* **Büchi's problem** (answered by others). Büchi's problem asks whether long sequences of squares with constant second
+  difference 2 must be consecutive; a positive answer makes equations in + and the squares undecidable. OpenAI, *Vojta's
+  conjecture and strong Bombieri–Lang* (preprint, 11 December 2026, not refereed; Lean verification reported by its
+  authors), proves the strong Bombieri–Lang conjecture, and by Vojta (Contemp. Math. 270, 2000, Theorem 0.5) Büchi's
+  problem then has a positive answer, with a length that is not explicit. Pasten and Vidaux (Israel J. Math. 216, 2016)
+  note that their hypothesis follows from the Bombieri–Lang conjecture by Pacelli (Duke Math. J. 88, 1997), so their
+  theorem (multiplication is positive-existentially definable from + and the range of any integer-valued polynomial of
+  degree ≥ 2) also holds outright. Combined with the parity of σ on odd numbers, this gives another route to existential
+  definability of multiplication in ⟨ℕ; +, σ⟩. The proofs in this repository use none of these results.
+* **Finiteness.** Is "the system has only finitely many solutions" Σ₂-complete for +σ systems? For ordinary Diophantine
+  equations it is, by OpenAI, *Single-fold Diophantine representations* (preprint, 24 September 2026, not refereed),
+  which proves Matiyasevich's single-fold conjecture, and Davis's argument (Proc. AMS 35, 1972). The +σ question is open
+  here.
 
 ## License
 
