@@ -224,5 +224,5 @@ elementary and removed the hypothesis. The single-equation theorem was proved on
 Independent reviews by fresh AI agents checked the proofs, the Lean statements, the decision-problem
 formalization and the single-equation module (the last on 10 December 2026); none found a serious
 error. The results, proofs, Lean formalization and article were developed with substantial assistance
-from the AI system Claude (Anthropic); David R. Jones, an amateur with a background in software
-engineering, directed and checked the work and is responsible for its content.
+from the AI system Claude (Anthropic); David R. Jones, who has a background in software engineering,
+directed and checked the work and is responsible for its content.
