@@ -17,7 +17,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 > article with the anchoring lemma. The statements here are over ℕ and the positive integers rather than over ℤ.
 > What may remain ours (not claimed until a new, dated search is done): the single-equation theorem (no algorithm for a
 > single (+, σ)-equation, already with σ nested at most twice). The Lean formalization of DPRM is not new in substance:
-> complete formal proofs of DPRM were given earlier in Coq and Isabelle, as the article states.
+> complete formal proofs of DPRM were given earlier in Coq, in Isabelle, and in Lean 4 with Mathlib (Freer), as the article states.
 
 ## 1. Main result: equations in + and σ are undecidable
 
