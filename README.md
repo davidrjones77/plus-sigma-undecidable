@@ -203,9 +203,11 @@ questions and remarks above. All are unrefereed preprints with Lean verification
 * **Büchi's problem.** OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (11 December 2026), proves the strong
   Bombieri–Lang conjecture. By Vojta (Contemp. Math. 270, 2000, Theorem 0.5), Büchi's problem then has a positive answer,
   with a length that is not explicit. So the open question "Büchi's problem, logical half" is answered: equations in +
-  and the squares are undecidable. The same preprint states a uniform bound for the rational points of curves of genus at
-  least 2. That bound bears on the conditional result of Pasten and Vidaux cited above; we have not checked whether it
-  meets their hypothesis exactly.
+  and the squares are undecidable. Pasten and Vidaux note that their hypothesis (a bound on the rational points of curves of
+  genus g ≥ 2 depending only on g and the degree of the number field) follows from the Bombieri–Lang conjecture, by
+  Pacelli (Duke Math. J. 88, 1997). So their theorem cited above also no longer needs a conjecture: for every
+  integer-valued polynomial of degree at least 2, multiplication is positive-existentially definable from + and its
+  range.
   Combined with the parity of σ on odd numbers, a positive answer to Büchi's problem also gives a second route to
   existential definability of multiplication in ⟨ℕ; +, σ⟩. The proofs in this repository are elementary and use none
   of these results.
