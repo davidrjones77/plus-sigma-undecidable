@@ -5,6 +5,20 @@ David R. Jones · December 2026
 Two results, both proved in Lean 4 with Mathlib, with no `sorry`, no hypothesis and only the standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
+> **Correction (16 December 2026): prior work by Pasten.** The existential definability of multiplication from + and σ,
+> and from + with the primes and the squares, is not new. H. Pasten, *Arithmetic problems around the ABC conjecture and
+> connections with logic* (PhD thesis, Queen's University, 2014), Chapter 8, proves that multiplication is
+> positive-existentially definable over ℤ from +, the squares and the primes (Theorem 195), and deduces the same from +
+> and the divisor function, or + and σ (Corollary 197, with σ(n) = 0 for n ≤ 0). So the undecidability of systems of
+> (+, σ)-equations, and Theorem C of the article (primes and squares, and τ), were known. Our literature search of
+> December 2026 missed this, and the article's statement that Theorems A and C had not appeared in the literature is
+> withdrawn. The two proofs use σ in the same two ways (σ(n) = n + 1 for primes, parity for odd squares). Both certify a
+> lower bound from primes near a given size. Pasten then pins squares with a three-term lemma (his Theorem 193), and the
+> article with the anchoring lemma. The statements here are over ℕ and the positive integers rather than over ℤ.
+> What may remain ours (not claimed until a new, dated search is done): the single-equation theorem (no algorithm for a
+> single (+, σ)-equation, already with σ nested at most twice). The Lean formalization of DPRM is not new in substance:
+> complete formal proofs of DPRM were given earlier in Coq, in Isabelle, and in Lean 4 with Mathlib (Freer), as the article states.
+
 ## 1. Main result: equations in + and σ are undecidable
 
 σ(n) is the sum of the divisors of n.
@@ -194,6 +208,27 @@ every push.
   many r.
 * **Finiteness.** Is "the system has only finitely many solutions" Σ₂-complete for +σ systems? (For
   ordinary Diophantine equations this is open.)
+
+## Developments since publication (added 16 December 2026)
+
+The results above were proved 8–10 December 2026 and do not depend on anything below. The items concern the open
+questions and remarks above. All are unrefereed preprints with Lean verification reported by their authors.
+
+* **Büchi's problem.** OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (11 December 2026), proves the strong
+  Bombieri–Lang conjecture. By Vojta (Contemp. Math. 270, 2000, Theorem 0.5), Büchi's problem then has a positive answer,
+  with a length that is not explicit. So the open question "Büchi's problem, logical half" is answered: equations in +
+  and the squares are undecidable. Pasten and Vidaux note that their hypothesis (a bound on the rational points of curves of
+  genus g ≥ 2 depending only on g and the degree of the number field) follows from the Bombieri–Lang conjecture, by
+  Pacelli (Duke Math. J. 88, 1997). So their theorem cited above also no longer needs a conjecture: for every
+  integer-valued polynomial of degree at least 2, multiplication is positive-existentially definable from + and its
+  range.
+  Combined with the parity of σ on odd numbers, a positive answer to Büchi's problem also gives a second route to
+  existential definability of multiplication in ⟨ℕ; +, σ⟩. The proofs in this repository are elementary and use none
+  of these results.
+* **Finiteness.** OpenAI, *Single-fold Diophantine representations* (24 September 2026), proves Matiyasevich's single-fold
+  conjecture. By Davis's argument (Proc. AMS 35, 1972), "the equation has only finitely many solutions" is then
+  Σ₂-complete for ordinary Diophantine equations. So the remark "for ordinary Diophantine equations this is open" is
+  superseded. The question for +σ systems remains open here.
 
 ## License
 

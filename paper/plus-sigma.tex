@@ -73,6 +73,10 @@ The existential theories of the structures $\langle\N;+,\Prime,\mathrm{Sq},0,1\r
 
 Without the primes, undecidability of the existential theory of $\langle\Z;+,\mathrm{Sq},0,1\rangle$ would follow from a positive answer to B\"uchi's problem. Xiao \cite{Xiao24} has announced a proof of B\"uchi's problem, and Bacik et al.\ \cite{Bac26} derive from it undecidability results for bounded-variable fragments with the square predicate; our results do not depend on either. For the full first-order theory of $\langle\N;+,\Prime\rangle$, undecidability was proved by Nieuwveld \cite{Nie26}, earlier results being conditional on Dickson's conjecture \cite{BJW93}. Closest in form to our results is a theorem of C\'egielski, Richard and Vsemirnov \cite{CRV06}: for every function $f$ in a class $C(k,d,n_0)$ defined there, multiplication is existentially definable from $+$, $1$ and $x\mapsto xf(x)$, so the existential theory of $\langle\N;+,1,x\mapsto xf(x)\rangle$ is undecidable. To our knowledge (literature search of December 2026), Theorems A, B and C have not appeared in the literature.
 
+\paragraph{Correction (16 December 2026).} Theorems A and C are not new. Pasten \cite{Pas14}, Chapter~8, proves that multiplication is positive-existentially definable over $\Z$ from $+$, the squares and the primes (his Theorem~195), and deduces the same from $+$ and the divisor function, or $+$ and $\sigma$ with $\sigma(n)=0$ for $n\le 0$ (his Corollary~197). The statement above that Theorems A and C have not appeared in the literature is withdrawn; our search missed this work. The two proofs use $\sigma$ in the same two ways (Lemmas~\ref{lem:prime} and~\ref{lem:oddsq}) and both certify a lower bound from primes near a given size. Pasten then pins squares with a three-term lemma (his Theorem~193), and this article with the anchoring lemma (Lemma~\ref{lem:anchor}). The statements here are over $\N$ and the positive integers. Whether Theorem~B (single equations) is new is not claimed until a new, dated search is done. Formal proofs of the DPRM theorem were given earlier (Section~\ref{sec:lean}).
+
+\paragraph{Note added (16 December 2026).} The results of this article were proved and made public on 8--10 December 2026. Since then OpenAI has posted a preprint \cite{OAI26} proving the strong Bombieri--Lang conjecture (unrefereed; its authors report a Lean verification). By Vojta's theorem \cite{Voj00} this gives a positive answer to B\"uchi's problem, with a length that is not explicit, and hence the undecidability of the existential theory of $\langle\Z;+,\mathrm{Sq},0,1\rangle$. Pasten and Vidaux \cite{PV16} note that their hypothesis follows from the Bombieri--Lang conjecture, by a theorem of Pacelli; so their result quoted above no longer needs a conjecture either. Combined with Lemma~\ref{lem:oddsq}, a positive answer to B\"uchi's problem also gives a second route to the existential definability of multiplication in $\langle\N;+,\sigma,0,1\rangle$. The proofs in this article are elementary and use none of these results.
+
 \subsection*{Method} The squares of primes are existentially definable from $+$ and $\sigma$ by a short argument (Section~\ref{sec:window}). The key step is to pass from squaring on the primes to squaring on all of $\N$. This is done by the \emph{anchoring lemma} (Lemma~\ref{lem:anchor}): an odd square $X$ which is known to satisfy $X\ge r^2$, is determined exactly as $X=x^2$ by the single extra condition that $X+4x+4$ is an odd square, provided $x\le 2r+2$. Taking a prime $r>4h$, one anchors $(r+2h)^2$ and $(r+4h)^2$ and recovers $h^2$ from the identity $8h^2=r^2+(r+4h)^2-2(r+2h)^2$. For Theorem~B, the identity $\sigma(2N)=2\sigma(N)+\sigma(m)$, with $m$ the odd part of $N$, yields an equation which holds identically as an inequality and becomes an equality exactly at the powers of $2$; since equality of two numbers reduces to three such conditions, all equations of a system can be added into one.
 
 \subsection*{Formalization} Theorems A, B and C, and the DPRM theorem in the form used here, have been formalized in Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib20}; see Section~\ref{sec:lean}.
@@ -405,6 +409,16 @@ arXiv:2611.32977 (2026).
 M.~Presburger,
 \emph{\"Uber die Vollst\"andigkeit eines gewissen Systems der Arithmetik ganzer Zahlen, in welchem die Addition als einzige Operation hervortritt},
 in: Comptes Rendus du I Congr\`es de Math\'ematiciens des Pays Slaves, Warsaw (1929), 92--101.
+
+\bibitem{OAI26}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint (11 December 2026), \texttt{github.com/openai/math}.
+
+\bibitem{Pas14}
+H.~Pasten,
+\emph{Arithmetic problems around the ABC conjecture and connections with logic},
+PhD thesis, Queen's University, Kingston (2014).
 
 \bibitem{PPV10}
 H.~Pasten, T.~Pheidas and X.~Vidaux,
