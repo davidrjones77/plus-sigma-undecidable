@@ -5,6 +5,20 @@ David R. Jones · December 2026
 Two results, both proved in Lean 4 with Mathlib, with no `sorry`, no hypothesis and only the standard
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
+> **Correction (16 December 2026): prior work by Pasten.** The existential definability of multiplication from + and σ,
+> and from + with the primes and the squares, is not new. H. Pasten, *Arithmetic problems around the ABC conjecture and
+> connections with logic* (PhD thesis, Queen's University, 2014), Chapter 8, proves that multiplication is
+> positive-existentially definable over ℤ from +, the squares and the primes (Theorem 195), and deduces the same from +
+> and the divisor function, or + and σ (Corollary 197, with σ(n) = 0 for n ≤ 0). So the undecidability of systems of
+> (+, σ)-equations, and Theorem C of the article (primes and squares, and τ), were known. Our literature search of
+> December 2026 missed this, and the article's statement that Theorems A and C had not appeared in the literature is
+> withdrawn. The two proofs use σ in the same two ways (σ(n) = n + 1 for primes, parity for odd squares). Both certify a
+> lower bound from primes near a given size. Pasten then pins squares with a three-term lemma (his Theorem 193), and the
+> article with the anchoring lemma. The statements here are over ℕ and the positive integers rather than over ℤ.
+> What remains ours, to our knowledge (search to be redone and dated): the single-equation theorem (no algorithm for a
+> single (+, σ)-equation, already with σ nested at most twice), and the formal verification in Lean 4 of all the results
+> here, including the DPRM theorem in unary form.
+
 ## 1. Main result: equations in + and σ are undecidable
 
 σ(n) is the sum of the divisors of n.
