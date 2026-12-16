@@ -15,9 +15,9 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 > withdrawn. The two proofs use σ in the same two ways (σ(n) = n + 1 for primes, parity for odd squares). Both certify a
 > lower bound from primes near a given size. Pasten then pins squares with a three-term lemma (his Theorem 193), and the
 > article with the anchoring lemma. The statements here are over ℕ and the positive integers rather than over ℤ.
-> What remains ours, to our knowledge (search to be redone and dated): the single-equation theorem (no algorithm for a
-> single (+, σ)-equation, already with σ nested at most twice), and the formal verification in Lean 4 of all the results
-> here, including the DPRM theorem in unary form.
+> What may remain ours (not claimed until a new, dated search is done): the single-equation theorem (no algorithm for a
+> single (+, σ)-equation, already with σ nested at most twice). The Lean formalization of DPRM is not new in substance:
+> complete formal proofs of DPRM were given earlier in Coq and Isabelle, as the article states.
 
 ## 1. Main result: equations in + and σ are undecidable
 
